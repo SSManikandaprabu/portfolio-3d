@@ -5,6 +5,7 @@ import {
   Boxes,
   Brain,
   ExternalLink,
+  FileText,
   Github,
   Globe,
   Monitor,
@@ -173,6 +174,17 @@ export function HeroSection({
             >
               Explore 3D Projects
               <ExternalLink className="h-4 w-4 text-cyan-300" />
+            </a>
+
+            <a
+              href="./S_S_Manikanda_Prabu_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => sounds.warp()}
+              className="glass-panel inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/25 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+            >
+              <FileText className="h-4 w-4 text-emerald-400" />
+              Download Resume
             </a>
 
             <a

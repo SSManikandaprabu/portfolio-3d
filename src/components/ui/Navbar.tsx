@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cpu, Menu, Sparkles, Terminal as TerminalIcon, Volume2, VolumeX, X } from "lucide-react";
+import { Cpu, FileText, Menu, Sparkles, Terminal as TerminalIcon, Volume2, VolumeX, X } from "lucide-react";
 import { sounds } from "../../utils/sound";
 
 const NAV_LINKS = [
@@ -64,6 +64,19 @@ export function Navbar({
         </div>
 
         <div className="flex items-center gap-2">
+          {/* Resume PDF Download / View */}
+          <a
+            href="./S_S_Manikanda_Prabu_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => sounds.warp()}
+            title="Download / View Official Resume (PDF)"
+            className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-2.5 py-1.5 font-mono text-[11px] text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Resume</span>
+          </a>
+
           {/* CLI Terminal Shortcut */}
           <button
             type="button"

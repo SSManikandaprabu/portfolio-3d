@@ -17,6 +17,8 @@ const COMMANDS = [
   "projects",
   "experience",
   "education",
+  "resume",
+  "hire",
   "contact",
   "matrix",
   "game",
@@ -125,12 +127,44 @@ export function InteractiveTerminal({
   projects     - List production projects & architecture links
   experience   - Display industry career timeline & internships
   education    - Display SRM IST credentials, degree, and CGPA
+  resume       - Open & download official verified PDF resume
+  hire         - Quick Recruiter Fast-Track summary & contact options
   contact      - Show developer email, LinkedIn, and GitHub links
   game         - Launch Cyber Snake retro arcade mini-game
   matrix       - Trigger real-time digital rain stream
   theme <id>   - Change 3D workspace theme (neon, matrix, amber, cyber)
   clear        - Clear the terminal console
   sudo         - Root elevation request`,
+        });
+        break;
+
+      case "resume":
+      case "cv":
+        window.open("./S_S_Manikanda_Prabu_Resume.pdf", "_blank");
+        sounds.success();
+        newLines.push({
+          id: Math.random().toString(),
+          type: "output",
+          text: "Opening Manikanda Prabu's official verified resume (PDF) in a new tab...",
+        });
+        break;
+
+      case "hire":
+      case "recruiter":
+        sounds.success();
+        newLines.push({
+          id: Math.random().toString(),
+          type: "output",
+          text: `>>> RECRUITER FAST-TRACK SUMMARY <<<
+• Candidate:  ${PROFILE.displayName} (@${PROFILE.handle})
+• Degree:     ${PROFILE.education.degree} (CGPA: ${PROFILE.education.cgpa})
+• Target:     Open to Software Engineering Internships (Backend, Full-Stack, AI/ML)
+• Core Stack: Java, Spring Boot, MySQL, PostgreSQL, React, Next.js, Python, TensorFlow
+• Experience: Java Developer Intern (Associate L1) @ Infotact Solutions, TEAL, Titan
+• Flagships:  SRM Note Finder (1,000+ active students), MAVORA, PDFly, CertChain
+• Email:      ${PROFILE.email}
+• LinkedIn:   ${PROFILE.linkedinUrl}
+• GitHub:     ${PROFILE.githubUrl}`,
         });
         break;
 
@@ -216,9 +250,9 @@ COURSEWORK:  ${PROFILE.education.coursework.join(", ")}`,
         newLines.push({
           id: Math.random().toString(),
           type: "output",
-          text: `EMAIL:    ${PROFILE.email}
-LINKEDIN: ${PROFILE.linkedinUrl}
-GITHUB:   ${PROFILE.githubUrl}
+          text: `EMAIL:     ${PROFILE.email}
+LINKEDIN:  ${PROFILE.linkedinUrl}
+GITHUB:    ${PROFILE.githubUrl}
 PORTFOLIO: ${PROFILE.portfolioUrl}`,
         });
         break;
@@ -278,25 +312,24 @@ PORTFOLIO: ${PROFILE.portfolioUrl}`,
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    sounds.keypress();
     if (e.key === "Enter") {
       handleCommand(input);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      if (history.length > 0) {
-        const nextIdx = historyIndex + 1 < history.length ? historyIndex + 1 : historyIndex;
-        setHistoryIndex(nextIdx);
-        setInput(history[history.length - 1 - nextIdx] || "");
-      }
+      if (history.length === 0) return;
+      const nextIndex = historyIndex === -1 ? history.length - 1 : Math.max(0, historyIndex - 1);
+      setHistoryIndex(nextIndex);
+      setInput(history[nextIndex]);
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      if (historyIndex > 0) {
-        const nextIdx = historyIndex - 1;
-        setHistoryIndex(nextIdx);
-        setInput(history[history.length - 1 - nextIdx] || "");
-      } else if (historyIndex === 0) {
+      if (historyIndex === -1) return;
+      const nextIndex = historyIndex + 1;
+      if (nextIndex >= history.length) {
         setHistoryIndex(-1);
         setInput("");
+      } else {
+        setHistoryIndex(nextIndex);
+        setInput(history[nextIndex]);
       }
     }
   }
@@ -307,15 +340,12 @@ PORTFOLIO: ${PROFILE.portfolioUrl}`,
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md transition-all sm:p-6"
-      onClick={onClose}
+      aria-label="Developer CLI Terminal"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/60"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className={`glass-panel flex flex-col overflow-hidden rounded-2xl border border-cyan-500/40 bg-[#050816]/95 shadow-2xl shadow-cyan-500/20 transition-all ${
-          isMaximized
-            ? "h-[94vh] w-[96vw]"
-            : "h-[580px] max-h-[88vh] w-full max-w-3xl"
+        className={`relative flex flex-col rounded-2xl border border-cyan-500/30 bg-[#070b14]/95 shadow-2xl shadow-cyan-500/10 overflow-hidden transition-all duration-300 ${
+          isMaximized ? "h-[92vh] w-[95vw]" : "h-[540px] w-full max-w-3xl"
         }`}
       >
         {/* Terminal Header */}
@@ -370,61 +400,41 @@ PORTFOLIO: ${PROFILE.portfolioUrl}`,
         {/* Terminal Output Area */}
         <div
           ref={scrollRef}
-          onClick={() => inputRef.current?.focus()}
-          className="flex-1 space-y-2.5 overflow-y-auto p-4 font-mono text-xs text-slate-200 select-text"
+          className="flex-1 overflow-y-auto p-4 font-mono text-xs leading-relaxed text-slate-200 selection:bg-cyan-500/30 selection:text-cyan-200"
         >
-          {lines.map((l) => {
-            if (l.type === "banner") {
-              return (
-                <div
-                  key={l.id}
-                  className="rounded-lg border border-cyan-500/30 bg-cyan-950/30 p-2.5 text-cyan-300 font-bold"
-                >
+          {lines.map((l) => (
+            <div key={l.id} className="mb-2">
+              {l.type === "input" && (
+                <div className="flex items-center gap-2 text-cyan-400 font-semibold">
+                  <span>❯</span>
+                  <span>{l.text}</span>
+                </div>
+              )}
+              {l.type === "banner" && (
+                <div className="rounded-lg border border-cyan-500/30 bg-cyan-950/20 p-2 text-cyan-300 font-bold">
                   {l.text}
                 </div>
-              );
-            }
-            if (l.type === "input") {
-              return (
-                <div key={l.id} className="flex items-center gap-2 text-cyan-400">
-                  <span className="text-emerald-400 font-semibold">➜</span>
-                  <span className="text-purple-300 font-semibold">~</span>
-                  <span className="text-white font-medium">{l.text}</span>
-                </div>
-              );
-            }
-            if (l.type === "matrix") {
-              return (
-                <div
-                  key={l.id}
-                  className="font-mono text-[11px] text-emerald-400 tracking-widest opacity-90"
-                >
+              )}
+              {l.type === "output" && (
+                <pre className="whitespace-pre-wrap font-mono text-slate-300">
+                  {l.text}
+                </pre>
+              )}
+              {l.type === "error" && (
+                <div className="text-rose-400 font-semibold">{l.text}</div>
+              )}
+              {l.type === "matrix" && (
+                <div className="font-mono text-xs tracking-widest text-emerald-400 drop-shadow-[0_0_8px_#10b981]">
                   {l.text}
                 </div>
-              );
-            }
-            if (l.type === "error") {
-              return (
-                <div key={l.id} className="text-rose-400">
-                  {l.text}
-                </div>
-              );
-            }
-            return (
-              <pre
-                key={l.id}
-                className="whitespace-pre-wrap font-mono leading-relaxed text-slate-300"
-              >
-                {l.text}
-              </pre>
-            );
-          })}
+              )}
+            </div>
+          ))}
         </div>
 
         {/* Input Bar */}
-        <div className="flex items-center gap-2 border-t border-slate-800/80 bg-slate-950/90 px-4 py-3 font-mono text-xs">
-          <span className="text-emerald-400 font-bold">➜</span>
-          <span className="text-purple-300 font-bold">~</span>
+        <div className="flex items-center gap-2 border-t border-slate-800/80 bg-slate-950/90 px-4 py-3">
+          <span className="font-mono text-sm font-bold text-cyan-400">❯</span>
           <input
             ref={inputRef}
             type="text"
@@ -432,12 +442,12 @@ PORTFOLIO: ${PROFILE.portfolioUrl}`,
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type 'help' or any command..."
-            className="flex-1 bg-transparent text-white outline-none placeholder:text-slate-600"
+            className="flex-1 bg-transparent font-mono text-sm text-white placeholder-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => handleCommand(input)}
-            className="rounded-lg bg-cyan-500/20 px-2.5 py-1 text-cyan-300 hover:bg-cyan-500/30 hover:text-white"
+            className="rounded-lg bg-cyan-500/20 px-2.5 py-1 font-mono text-xs text-cyan-300 hover:bg-cyan-500/30"
           >
             <CornerDownLeft className="h-3.5 w-3.5" />
           </button>
