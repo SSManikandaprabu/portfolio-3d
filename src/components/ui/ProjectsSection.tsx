@@ -31,10 +31,6 @@ function FlagshipProjectCard({
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div
           style={reducedMotion ? undefined : { y: visualY }}
-          initial={reducedMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className={`lg:col-span-7 ${reversed ? "lg:order-2" : "lg:order-1"}`}
         >
           <ProjectVisual
@@ -45,10 +41,6 @@ function FlagshipProjectCard({
         </motion.div>
 
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className={`lg:col-span-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}
         >
           <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.28em] text-[#92949A]">
@@ -141,8 +133,8 @@ export function ProjectsSection({
             </h2>
           </div>
           <p className="max-w-sm text-sm font-light leading-relaxed text-[#92949A]">
-            Four flagship systems across luxury 3D commerce, applied AI,
-            climate intelligence, and campus-scale infrastructure.
+            Four production systems across campus-scale infrastructure,
+            real-time healthcare, client-side WebAssembly, and 3D commerce.
           </p>
         </div>
 

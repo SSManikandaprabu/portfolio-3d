@@ -1,18 +1,12 @@
-import { lazy, Suspense, useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { PROFILE } from "../../data/profile";
-
-const HeroChromeSculpture = lazy(() =>
-  import("../canvas/HeroChromeSculpture").then((m) => ({
-    default: m.HeroChromeSculpture,
-  }))
-);
+import { SpiderCabinetStage } from "./SpiderCabinetStage";
 
 const HEADLINE_LINES = ["ENGINEERING", "THE DIGITAL", "EXPERIENCE."];
 
 export function HeroSection({
-  lowPower,
   reducedMotion,
 }: {
   lowPower: boolean;
@@ -24,8 +18,8 @@ export function HeroSection({
     offset: ["start start", "end start"],
   });
 
-  const sculptureY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const sculptureOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const mediaOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 48]);
 
   return (
@@ -43,10 +37,10 @@ export function HeroSection({
         }}
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-8 lg:px-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
         <motion.div
           style={reducedMotion ? undefined : { y: textY }}
-          className="lg:col-span-7"
+          className="lg:col-span-6"
         >
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
@@ -60,7 +54,7 @@ export function HeroSection({
             </span>
           </motion.div>
 
-          <h1 className="font-serif text-[clamp(3.1rem,7.2vw,6.4rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
+          <h1 className="font-serif text-[clamp(2.65rem,5.2vw,5.1rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden">
                 <motion.span
@@ -115,26 +109,16 @@ export function HeroSection({
           </motion.div>
         </motion.div>
 
+        {/* Right: Interactive Curiosity-Cabinet Stage */}
         <motion.div
           style={
             reducedMotion
               ? undefined
-              : { y: sculptureY, opacity: sculptureOpacity }
+              : { y: mediaY, opacity: mediaOpacity }
           }
-          className="relative h-[380px] w-full sm:h-[460px] lg:col-span-5 lg:h-[580px]"
+          className="relative flex h-[420px] w-full items-center justify-center sm:h-[490px] lg:col-span-6 lg:h-[560px]"
         >
-          <Suspense
-            fallback={
-              <div className="flex h-full w-full items-center justify-center">
-                <div className="h-56 w-56 animate-pulse rounded-full border border-[#C6A46A]/25 bg-[#111216]/60" />
-              </div>
-            }
-          >
-            <HeroChromeSculpture
-              reducedMotion={reducedMotion}
-              lowPower={lowPower}
-            />
-          </Suspense>
+          <SpiderCabinetStage reducedMotion={reducedMotion} />
         </motion.div>
       </div>
 

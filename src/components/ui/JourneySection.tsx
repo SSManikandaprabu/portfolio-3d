@@ -62,17 +62,9 @@ export function JourneySection({
             />
 
             <div className="space-y-12">
-              {TIMELINE_ENTRIES.map((entry, idx) => (
-                <motion.article
+              {TIMELINE_ENTRIES.map((entry) => (
+                <article
                   key={entry.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: Math.min(idx * 0.04, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className="relative border-b border-white/12 pb-10 last:border-b-0 last:pb-0"
                 >
                   <span
@@ -103,7 +95,7 @@ export function JourneySection({
                   <p className="mt-3 text-sm font-light leading-relaxed text-[#92949A]">
                     {entry.summary}
                   </p>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>

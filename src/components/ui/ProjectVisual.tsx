@@ -3,8 +3,8 @@ import type { FlagshipProject } from "../../data/profile";
 
 const PROJECT_IMAGES: Record<FlagshipProject["visualTheme"], string> = {
   mavora: "./projects/mavora.png",
-  synapse: "./projects/synapse.jpg",
-  ecotwin: "./projects/ecotwin.jpg",
+  careflow: "./projects/careflow.png",
+  pdfly: "./projects/pdfly.png",
   srm: "./projects/srm-note-finder.png",
 };
 
@@ -24,7 +24,7 @@ export function ProjectVisual({
       <motion.img
         src={src}
         alt={`${title} interface preview`}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         whileHover={{ scale: 1.03 }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}

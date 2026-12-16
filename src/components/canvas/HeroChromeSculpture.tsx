@@ -92,7 +92,7 @@ function ChromeSculptureAssembly({ reducedMotion }: SculptureProps) {
       rotationIntensity={reducedMotion ? 0 : 0.18}
       floatIntensity={reducedMotion ? 0 : 0.35}
     >
-      <group ref={groupRef} scale={1.08}>
+      <group ref={groupRef} scale={0.94}>
         <mesh ref={knotRef} material={chromeMaterial} castShadow receiveShadow>
           <torusKnotGeometry args={[1.05, 0.3, 240, 48, 2, 3]} />
         </mesh>
@@ -164,7 +164,7 @@ export function HeroChromeSculpture({
     <CanvasErrorBoundary fallback={<StaticChromeFallback />}>
       <Canvas
         dpr={[1, 1.8]}
-        camera={{ position: [0, 0, 6.2], fov: 38 }}
+        camera={{ position: [0, 0, 7.8], fov: 38 }}
         gl={{
           antialias: true,
           alpha: true,

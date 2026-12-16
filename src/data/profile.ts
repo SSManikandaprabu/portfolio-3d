@@ -9,7 +9,7 @@ export interface FlagshipProject {
   role: string;
   liveUrl?: string;
   githubUrl?: string;
-  visualTheme: "mavora" | "synapse" | "ecotwin" | "srm";
+  visualTheme: "mavora" | "careflow" | "pdfly" | "srm";
   caseStudy: {
     overview: string;
     architecture: string[];
@@ -51,8 +51,8 @@ export interface TimelineEntry {
 
 export const PROFILE = {
   monogram: "MP.",
-  name: "S. S. MANIKANDA PRABU",
-  displayName: "S. S. Manikanda Prabu",
+  name: "MANIKANDA PRABU",
+  displayName: "Manikanda Prabu",
   handle: "SSManikandaprabu",
   role: "CREATIVE DEVELOPER & FULL-STACK ENGINEER",
   positioning: "Creative Developer | Full-Stack Engineer | 3D Web Developer",
@@ -108,84 +108,22 @@ export const PROFILE = {
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    id: "mavora",
-    index: "01",
-    title: "MAVORA",
-    subtitle: "3D Luxury Commerce Flagship",
-    description:
-      "3D luxury chocolate commerce experience engineered with real-time WebGL shaders, sculpted product physics, and a direct zero-fee UPI checkout architecture.",
-    stack: ["React", "Three.js", "TypeScript", "Node.js", "WebGL", "SQLite WAL"],
-    year: "2026",
-    role: "Creative & Full-Stack Lead",
-    liveUrl: "https://mavora-luxury-chocolate.vercel.app",
-    githubUrl: "https://github.com/SSManikandaprabu/mavora-luxury-chocolate",
-    visualTheme: "mavora",
-    caseStudy: {
-      overview:
-        "MAVORA reimagines artisanal chocolate retail as an editorial 3D flagship—pairing tactile Three.js chocolate physics and liquid-gold shader accents with a low-latency direct UPI payment engine.",
-      architecture: [
-        "Interactive React Three Fiber product stage with physically-based cocoa & gold-leaf materials.",
-        "Server-Sent Events (SSE) reconciliation pipeline for real-time direct UPI order confirmation.",
-        "SQLite WAL persistence layer paired with a responsive, editorial storefront UI.",
-      ],
-      engineeringFocus:
-        "Balancing high-frame-rate WebGL reflections and shader fidelity with fast first-contentful paint and seamless mobile commerce flows.",
-    },
-  },
-  {
-    id: "synapse",
-    index: "02",
-    title: "SYNAPSE",
-    subtitle: "Applied Intelligence Platform",
-    description:
-      "AI-powered full-stack application designed for structured reasoning, real-time synthesis, and responsive human-in-the-loop workflows.",
-    stack: ["React", "TypeScript", "Node.js", "Python", "REST APIs", "AI Integrations"],
-    year: "2026",
-    role: "Full-Stack & AI Engineer",
-    visualTheme: "synapse",
-    caseStudy: {
-      overview:
-        "SYNAPSE bridges full-stack web engineering with applied AI inference—transforming unstructured inputs into actionable, verifiable outputs inside a clean, distraction-free workspace.",
-      architecture: [
-        "Typed React + TypeScript client with streaming state updates and keyboard-first navigation.",
-        "Node.js orchestration layer coordinating Python inference endpoints and structured validation.",
-        "Modular prompt/context pipeline built for predictable latency and clear provenance.",
-      ],
-      engineeringFocus:
-        "Designing an AI interface that feels calm, deterministic, and responsive—never overwhelming the user with raw model noise.",
-    },
-  },
-  {
-    id: "ecotwin",
-    index: "03",
-    title: "ECOTWIN",
-    subtitle: "Environmental Spatial Simulation",
-    description:
-      "Climate intelligence and digital twin platform combining real-time spatial visualization, environmental telemetry, and predictive modeling.",
-    stack: ["React", "Three.js", "TypeScript", "Python", "Data Visualization"],
-    year: "2026",
-    role: "3D & Systems Architect",
-    visualTheme: "ecotwin",
-    caseStudy: {
-      overview:
-        "ECOTWIN models environmental indicators in an interactive spatial twin—allowing researchers and planners to inspect climate scenarios, regional telemetry, and projected shifts in real time.",
-      architecture: [
-        "3D spatial viewport rendering terrain/atmospheric layers with interactive camera inspection.",
-        "Python data processing pipeline normalizing multi-source climate metrics for live visualization.",
-        "Composable telemetry panels with clear comparative baselines and scenario controls.",
-      ],
-      engineeringFocus:
-        "Making dense environmental datasets immediately legible through spatial hierarchy, restrained color coding, and smooth 60fps camera transitions.",
-    },
-  },
-  {
     id: "srm-note-finder",
-    index: "04",
-    title: "SRM NOTE FINDER",
-    subtitle: "Academic Discovery Ecosystem",
+    index: "01",
+    title: "SRM Note Finder",
+    subtitle: "Academic Resource Platform (1,000+ Active Users)",
     description:
-      "University resource discovery platform serving 1,000+ active students with unit-wise lecture notes, past question papers, GPA calculators, and moderated real-time chat.",
-    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Socket.io", "JWT"],
+      "Scaled a full-stack academic hub serving 1,000+ active students with unit-wise lecture notes, PYQs, and interactive GPA/attendance tools. Architected HTTP edge caching (stale-while-revalidate) and an in-memory query cache to deliver sub-30ms response times.",
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.io",
+      "JWT",
+      "Vercel Edge CDN",
+    ],
     year: "2025 – 2026",
     role: "Creator & Full-Stack Engineer",
     liveUrl: "https://srm-note-finder.vercel.app",
@@ -193,14 +131,112 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     visualTheme: "srm",
     caseStudy: {
       overview:
-        "Built to eliminate fragmented WhatsApp/Drive file hunting across campus, SRM Note Finder centralizes semester- and unit-wise academic materials into a fast, verified student hub.",
+        "Scaled a full-stack academic hub serving 1,000+ active students with unit-wise lecture notes, PYQs, and interactive GPA/attendance tools.",
       architecture: [
-        "JWT-authenticated REST API backed by MongoDB for structured subject, unit, and PYQ indexing.",
-        "Real-time Socket.io community and private messaging with moderation controls and admin portal.",
-        "Integrated SGPA/CGPA calculators and PDF verification workflows deployed via Vercel Edge CDN.",
+        "Scaled a full-stack academic hub serving 1,000+ active students with unit-wise lecture notes, PYQs, and interactive GPA/attendance tools.",
+        "Architected HTTP edge caching (stale-while-revalidate) and an in-memory query cache to deliver sub-30ms response times.",
+        "Built real-time Socket.io chat and a role-based admin portal secured with JWT authentication.",
       ],
       engineeringFocus:
-        "Sustaining reliable performance for 1,000+ active students with instant search filtering and clean mobile usability during exam weeks.",
+        "Delivering sub-30ms query latency via HTTP edge caching and in-memory caching while sustaining real-time Socket.io collaboration.",
+    },
+  },
+  {
+    id: "careflow",
+    index: "02",
+    title: "CareFlow",
+    subtitle: "Hospital Booking & Patient Queue System",
+    description:
+      "Engineered a clinical appointment and real-time patient queue platform with role-based workspaces for Patients, Doctors, and Admins, backed by PostgreSQL, Prisma ORM, and WebSocket room-call alerts.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Socket.io",
+    ],
+    year: "2026",
+    role: "Full-Stack Engineer",
+    liveUrl: "https://ssmanikandaprabu.github.io/careflow-hospital/",
+    githubUrl: "https://github.com/SSManikandaprabu/careflow-hospital",
+    visualTheme: "careflow",
+    caseStudy: {
+      overview:
+        "Engineered a clinical appointment and real-time patient queue platform with role-based workspaces for Patients, Doctors, and Admins.",
+      architecture: [
+        "Engineered a clinical appointment and real-time patient queue platform with role-based workspaces for Patients, Doctors, and Admins.",
+        "Designed PostgreSQL schemas via Prisma ORM for token issuance, wait-time estimation, and digital EHR entry.",
+        "Implemented WebSocket room-call alerts via Socket.io to synchronize live queue state across clinical dashboards.",
+      ],
+      engineeringFocus:
+        "Synchronizing live queue state and room-call alerts across clinical dashboards with strongly-typed Prisma schemas.",
+    },
+  },
+  {
+    id: "pdfly",
+    index: "03",
+    title: "PDFly",
+    subtitle: "Privacy-First Local PDF Workspace",
+    description:
+      "Architected a 100% client-side PDF suite (merge, split, rotate, watermark, numbering) with zero server uploads, offloading compute-intensive processing to Web Workers and WebAssembly.",
+    stack: [
+      "JavaScript (ES6+)",
+      "WebAssembly",
+      "pdf-lib",
+      "PDF.js",
+      "Web Workers",
+      "Canvas API",
+      "Tailwind CSS",
+    ],
+    year: "2026",
+    role: "Systems & Frontend Engineer",
+    liveUrl: "https://pdfly-five.vercel.app",
+    githubUrl: "https://github.com/SSManikandaprabu/pdfly",
+    visualTheme: "pdfly",
+    caseStudy: {
+      overview:
+        "Architected a 100% client-side PDF suite (merge, split, rotate, watermark, numbering) with zero server uploads.",
+      architecture: [
+        "Architected a 100% client-side PDF suite (merge, split, rotate, watermark, numbering) with zero server uploads.",
+        "Offloaded compute-intensive rendering and document processing to Web Workers and WebAssembly to maintain UI responsiveness.",
+        "Implemented 128-bit RC4 encryption, digital signature stamping, and iterative raster compression targeting 50KB–1MB upload limits.",
+      ],
+      engineeringFocus:
+        "Keeping the browser UI responsive under heavy PDF manipulation through Web Workers, WebAssembly, and iterative raster compression.",
+    },
+  },
+  {
+    id: "mavora",
+    index: "04",
+    title: "MAVORA",
+    subtitle: "3D Interactive Storefront & Direct UPI Engine",
+    description:
+      "Built an interactive 3D digital storefront featuring Three.js chocolate physics, liquid-gold WebGL shaders, and 60 FPS animations, paired with MAVORA PAY—a 0%-fee Direct UPI engine.",
+    stack: [
+      "React 19",
+      "Three.js",
+      "React Three Fiber",
+      "WebGL",
+      "Tailwind CSS",
+      "Node.js",
+      "SQLite WAL",
+    ],
+    year: "2026",
+    role: "Creative & Full-Stack Lead",
+    liveUrl: "https://mavora-luxury-chocolate.vercel.app",
+    githubUrl: "https://github.com/SSManikandaprabu/mavora-luxury-chocolate",
+    visualTheme: "mavora",
+    caseStudy: {
+      overview:
+        "Built an interactive 3D digital storefront featuring Three.js chocolate physics, liquid-gold WebGL shaders, and 60 FPS animations.",
+      architecture: [
+        "Built an interactive 3D digital storefront featuring Three.js chocolate physics, liquid-gold WebGL shaders, and 60 FPS animations.",
+        "Engineered MAVORA PAY, a 0%-fee Direct UPI engine with dynamic vector QR generation, mobile deep links, and automated Server-Sent Events (SSE) bank alert reconciliation backed by SQLite WAL.",
+      ],
+      engineeringFocus:
+        "Pairing 60 FPS WebGL shader rendering with a zero-fee Direct UPI payment reconciliation pipeline.",
     },
   },
 ];

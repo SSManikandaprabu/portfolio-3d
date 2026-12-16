@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { PROFILE } from "../../data/profile";
 
 export function ContactSection({
-  reducedMotion,
+  reducedMotion: _reducedMotion,
 }: {
   reducedMotion: boolean;
 }) {
@@ -52,30 +52,12 @@ export function ContactSection({
           <div className="lg:col-span-7">
             <h2 className="font-serif text-[clamp(3rem,6.8vw,6rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
               <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={reducedMotion ? false : { y: "100%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  HAVE AN IDEA?
-                </motion.span>
+                <span className="block">HAVE AN IDEA?</span>
               </span>
               <span className="block overflow-hidden">
-                <motion.span
-                  className="block italic font-normal text-[#C6A46A]"
-                  initial={reducedMotion ? false : { y: "100%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{
-                    duration: 0.8,
-                    delay: 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
+                <span className="block italic font-normal text-[#C6A46A]">
                   LET&apos;S BUILD IT.
-                </motion.span>
+                </span>
               </span>
             </h2>
 
@@ -166,7 +148,7 @@ export function ContactSection({
                   LINKEDIN
                 </p>
                 <p className="mt-1 font-serif text-xl text-[#F3F0E9] group-hover:text-[#C6A46A] sm:text-2xl">
-                  S. S. Manikanda Prabu
+                  {PROFILE.displayName}
                 </p>
               </div>
               <ArrowUpRight className="h-4 w-4 text-[#92949A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A46A]" />

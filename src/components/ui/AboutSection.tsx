@@ -30,30 +30,10 @@ export function AboutSection({
 
             <h2 className="mt-6 font-serif text-[clamp(2.9rem,5.6vw,5rem)] font-normal leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
               <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={reducedMotion ? false : { y: "100%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  BEYOND
-                </motion.span>
+                <span className="block">BEYOND</span>
               </span>
               <span className="block overflow-hidden">
-                <motion.span
-                  className="block italic text-[#C6A46A]"
-                  initial={reducedMotion ? false : { y: "100%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  THE CODE.
-                </motion.span>
+                <span className="block italic text-[#C6A46A]">THE CODE.</span>
               </span>
             </h2>
 
@@ -73,46 +53,22 @@ export function AboutSection({
           </div>
 
           <div className="lg:col-span-7">
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xl font-light leading-relaxed text-[#F3F0E9]/90 sm:text-2xl"
-            >
+            <p className="text-xl font-light leading-relaxed text-[#F3F0E9]/90 sm:text-2xl">
               I am a Computer Science and Engineering undergraduate at SRM
               Institute of Science and Technology and a developer passionate
               about building high-quality digital products.
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-6 text-base font-light leading-relaxed text-[#92949A]"
-            >
+            <p className="mt-6 text-base font-light leading-relaxed text-[#92949A]">
               From privacy-first browser runtimes and blockchain credential
               registries to luxury 3D commerce and applied machine learning, I
               approach every product as an end-to-end architectural discipline.
-            </motion.p>
+            </p>
 
             <div className="mt-16 divide-y divide-white/10 border-y border-white/10">
-              {PROFILE.aboutPillars.map((pillar, idx) => (
-                <motion.div
+              {PROFILE.aboutPillars.map((pillar) => (
+                <div
                   key={pillar.index}
-                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: idx * 0.06,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:items-baseline"
                 >
                   <span className="font-mono text-[11px] tracking-[0.24em] text-[#C6A46A] sm:col-span-2">
@@ -124,7 +80,7 @@ export function AboutSection({
                   <p className="text-sm font-light leading-relaxed text-[#92949A] sm:col-span-6">
                     {pillar.detail}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
