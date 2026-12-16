@@ -8,9 +8,11 @@ const HEADLINE_LINES = ["ENGINEERING", "THE DIGITAL", "EXPERIENCE."];
 
 export function HeroSection({
   reducedMotion,
+  onSelectProject,
 }: {
   lowPower: boolean;
   reducedMotion: boolean;
+  onSelectProject?: (projectId: string) => void;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -118,7 +120,10 @@ export function HeroSection({
           }
           className="relative flex h-[420px] w-full items-center justify-center sm:h-[490px] lg:col-span-6 lg:h-[560px]"
         >
-          <SpiderCabinetStage reducedMotion={reducedMotion} />
+          <SpiderCabinetStage
+            reducedMotion={reducedMotion}
+            onSelectProject={onSelectProject}
+          />
         </motion.div>
       </div>
 

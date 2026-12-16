@@ -14,24 +14,28 @@ interface SilkThread {
 const COLLECTIBLES = [
   {
     id: "mavora",
+    projectId: "mavora",
     label: "MAVORA",
     img: "./sprites/obj-mavora.png",
     pos: "top-3 left-2 sm:left-4 -rotate-6",
   },
   {
     id: "srm",
+    projectId: "srm-note-finder",
     label: "SRM NOTES",
     img: "./sprites/obj-srm.png",
     pos: "top-4 right-2 sm:right-4 rotate-6",
   },
   {
     id: "pdfly",
+    projectId: "pdfly",
     label: "PDFly",
     img: "./sprites/obj-pdfly.png",
     pos: "bottom-9 left-2 sm:left-5 rotate-3",
   },
   {
     id: "careflow",
+    projectId: "careflow",
     label: "CareFlow",
     img: "./sprites/obj-careflow.png",
     pos: "bottom-8 right-2 sm:right-5 -rotate-3",
@@ -40,8 +44,10 @@ const COLLECTIBLES = [
 
 export function SpiderCabinetStage({
   reducedMotion,
+  onSelectProject,
 }: {
   reducedMotion: boolean;
+  onSelectProject?: (projectId: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -296,10 +302,16 @@ export function SpiderCabinetStage({
         </p>
       </div>
 
-      {/* Floating photorealistic developer collectibles */}
+      {/* Floating photorealistic developer collectibles (clickable) */}
       {COLLECTIBLES.map((item, idx) => (
-        <motion.div
+        <motion.button
           key={item.id}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectProject?.(item.projectId);
+          }}
+          title={`Open ${item.label} Case Study`}
           animate={
             reducedMotion
               ? undefined
@@ -310,18 +322,18 @@ export function SpiderCabinetStage({
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className={`pointer-events-none absolute z-10 flex flex-col items-center ${item.pos}`}
+          className={`group absolute z-30 flex cursor-pointer flex-col items-center bg-transparent focus:outline-none ${item.pos}`}
         >
           <img
             src={item.img}
             alt={item.label}
-            loading="lazy"
-            className="h-24 w-24 object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] sm:h-28 sm:w-28"
+            loading="eager"
+            className="h-24 w-24 object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-110 sm:h-28 sm:w-28"
           />
-          <span className="-mt-1 font-mono text-[8px] tracking-[0.22em] text-[#92949A]">
+          <span className="-mt-1 font-mono text-[8px] tracking-[0.22em] text-[#92949A] transition-colors group-hover:text-[#C6A46A]">
             {item.label}
           </span>
-        </motion.div>
+        </motion.button>
       ))}
 
       <canvas

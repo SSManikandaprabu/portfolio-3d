@@ -102,11 +102,24 @@ function FlagshipProjectCard({
 
 export function ProjectsSection({
   reducedMotion,
+  externalProjectId,
+  onClearExternalProject,
 }: {
   reducedMotion: boolean;
+  externalProjectId?: string | null;
+  onClearExternalProject?: () => void;
 }) {
   const [activeCaseStudy, setActiveCaseStudy] =
     useState<FlagshipProject | null>(null);
+
+  useEffect(() => {
+    if (!externalProjectId) return;
+    const found = FLAGSHIP_PROJECTS.find((p) => p.id === externalProjectId);
+    if (found) {
+      setActiveCaseStudy(found);
+      onClearExternalProject?.();
+    }
+  }, [externalProjectId, onClearExternalProject]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

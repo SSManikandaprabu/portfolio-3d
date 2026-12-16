@@ -13,6 +13,14 @@ import { ContactSection } from "./components/ui/ContactSection";
 export function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [lowPower, setLowPower] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+  const handleSelectHeroProject = (projectId: string) => {
+    setSelectedProjectId(projectId);
+    document.querySelector("#work")?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
 
   useEffect(() => {
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,9 +43,17 @@ export function App() {
 
       <main>
         <FrontLoadHero reducedMotion={reducedMotion} />
-        <HeroSection lowPower={lowPower} reducedMotion={reducedMotion} />
+        <HeroSection
+          lowPower={lowPower}
+          reducedMotion={reducedMotion}
+          onSelectProject={handleSelectHeroProject}
+        />
         <AboutSection reducedMotion={reducedMotion} />
-        <ProjectsSection reducedMotion={reducedMotion} />
+        <ProjectsSection
+          reducedMotion={reducedMotion}
+          externalProjectId={selectedProjectId}
+          onClearExternalProject={() => setSelectedProjectId(null)}
+        />
         <ExpertiseSection reducedMotion={reducedMotion} />
         <JourneySection reducedMotion={reducedMotion} />
         <ContactSection reducedMotion={reducedMotion} />
