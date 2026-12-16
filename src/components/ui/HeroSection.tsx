@@ -1,300 +1,168 @@
-import { Component, ErrorInfo, lazy, ReactNode, Suspense, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowDown,
-  Boxes,
-  Brain,
-  ExternalLink,
-  FileText,
-  Github,
-  Globe,
-  Monitor,
-  Orbit,
-  Palette,
-  Terminal as TerminalIcon,
-} from "lucide-react";
+import { lazy, Suspense, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight } from "lucide-react";
 import { PROFILE } from "../../data/profile";
-import type { CameraFocus, ThemeId } from "../canvas/HeroScene";
-import { sounds } from "../../utils/sound";
 
-const LazyHeroScene = lazy(() =>
-  import("../canvas/HeroScene").then((m) => ({ default: m.HeroScene }))
+const HeroChromeSculpture = lazy(() =>
+  import("../canvas/HeroChromeSculpture").then((m) => ({
+    default: m.HeroChromeSculpture,
+  }))
 );
 
-class CanvasErrorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  componentDidCatch(_err: Error, _info: ErrorInfo) {}
-  render() {
-    if (this.state.hasError) return this.props.fallback;
-    return this.props.children;
-  }
-}
-
-const FOCUS_OPTIONS: { id: CameraFocus; label: string; icon: typeof Monitor }[] = [
-  { id: "overview", label: "Workspace", icon: Orbit },
-  { id: "monitor", label: "Code Screen", icon: Monitor },
-  { id: "brain", label: "AI Brain", icon: Brain },
-  { id: "blockchain", label: "Blockchain", icon: Boxes },
-  { id: "globe", label: "Globe", icon: Globe },
-];
-
-const THEME_OPTIONS: { id: ThemeId; label: string; color: string }[] = [
-  { id: "neon", label: "Neon", color: "bg-cyan-400" },
-  { id: "matrix", label: "Matrix", color: "bg-emerald-400" },
-  { id: "amber", label: "Gold", color: "bg-amber-400" },
-  { id: "cyber", label: "Plasma", color: "bg-purple-400" },
-];
-
-function FallbackBackdrop() {
-  return (
-    <div className="cyber-grid-bg relative h-full w-full overflow-hidden bg-gradient-to-b from-[#070b1e] via-void to-void">
-      <img
-        src="./workspace-3d.jpg"
-        alt="3D Isometric Developer Workspace"
-        className="h-full w-full object-cover object-center opacity-55"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/30 to-void" />
-    </div>
-  );
-}
+const HEADLINE_LINES = ["ENGINEERING", "THE DIGITAL", "EXPERIENCE."];
 
 export function HeroSection({
   lowPower,
   reducedMotion,
-  theme,
-  onThemeChange,
-  onOpenTerminal,
 }: {
   lowPower: boolean;
   reducedMotion: boolean;
-  theme: ThemeId;
-  onThemeChange: (t: ThemeId) => void;
-  onOpenTerminal: () => void;
 }) {
-  const [focus, setFocus] = useState<CameraFocus>("overview");
-  const [zeroGravity, setZeroGravity] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
 
-  function handleObjectClick(objectId: string) {
-    if (objectId === "monitor") {
-      onOpenTerminal();
-    } else if (objectId === "brain") {
-      setFocus("brain");
-    } else if (objectId === "blockchain") {
-      setFocus("blockchain");
-    } else if (objectId === "globe") {
-      setFocus("globe");
-    } else if (objectId === "astronaut") {
-      setFocus("overview");
-    }
-  }
+  const sculptureY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const sculptureOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 48]);
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-20"
+      ref={sectionRef}
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#08090B] pt-24 pb-16"
     >
-      {/* 3D Canvas Layer */}
-      <div className="absolute inset-0 z-0">
-        {lowPower ? (
-          <FallbackBackdrop />
-        ) : (
-          <CanvasErrorBoundary fallback={<FallbackBackdrop />}>
-            <Suspense fallback={<FallbackBackdrop />}>
-              <LazyHeroScene
-                focus={focus}
-                reducedMotion={reducedMotion}
-                theme={theme}
-                zeroGravity={zeroGravity}
-                onObjectClick={handleObjectClick}
-              />
-            </Suspense>
-          </CanvasErrorBoundary>
-        )}
-        {/* Subtle readability vignette */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/25 to-void/70" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 72% 45%, rgba(198, 164, 106, 0.11) 0%, rgba(17, 18, 22, 0.4) 38%, rgba(8, 9, 11, 0) 70%)",
+        }}
+      />
 
-      {zeroGravity && (
-        <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 pointer-events-none rounded-full border border-purple-500/50 bg-slate-950/85 px-4 py-1.5 font-mono text-xs text-purple-300 shadow-xl shadow-purple-500/20 backdrop-blur-md animate-bounce">
-          🌌 ZERO-GRAVITY ENGAGED · ORBITAL PHYSICS ACTIVE
-        </div>
-      )}
-
-      {/* Top Overlay Header */}
-      <div className="relative z-10 mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-8 lg:px-12">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="max-w-3xl"
+          style={reducedMotion ? undefined : { y: textY }}
+          className="lg:col-span-7"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-slate-950/75 px-3.5 py-1.5 backdrop-blur-md">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            <span className="font-mono text-xs text-cyan-200">
-              @{PROFILE.handle} · Open to SWE Internships
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-8 flex items-center gap-4"
+          >
+            <span className="h-px w-10 bg-[#C6A46A]" />
+            <span className="font-mono text-[11px] tracking-[0.28em] text-[#C6A46A]">
+              01 / PORTFOLIO EDITION
             </span>
-          </div>
+          </motion.div>
 
-          <h1 className="metallic-text font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-            {PROFILE.name}
+          <h1 className="font-serif text-[clamp(3.1rem,7.2vw,6.4rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
+            {HEADLINE_LINES.map((line, i) => (
+              <span key={line} className="block overflow-hidden">
+                <motion.span
+                  className={`block ${
+                    i === 1 ? "italic font-normal text-[#C6A46A]" : ""
+                  }`}
+                  initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 0.12 + i * 0.11,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </h1>
 
-          <p className="mt-3 font-mono text-xs font-semibold tracking-widest text-cyan-300 sm:text-sm">
-            {PROFILE.role}
-          </p>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 max-w-xl text-base font-light leading-relaxed text-[#92949A] sm:text-lg"
+          >
+            {PROFILE.heroSubtitle}
+          </motion.p>
 
-          <p className="mt-3 text-base text-slate-300 sm:text-lg">
-            &ldquo;{PROFILE.tagline}&rdquo;
-          </p>
-
-          {/* Action Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                sounds.warp();
-                onOpenTerminal();
-              }}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110 active:scale-95"
-            >
-              <TerminalIcon className="h-4 w-4" />
-              Launch CLI Terminal
-            </button>
-
-            <a
-              href="#projects"
-              onClick={() => sounds.click()}
-              className="glass-panel inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/50"
-            >
-              Explore 3D Projects
-              <ExternalLink className="h-4 w-4 text-cyan-300" />
-            </a>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-12 flex flex-col gap-8 border-t border-white/12 pt-8 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <div>
+              <p className="font-mono text-xs tracking-[0.24em] text-[#F3F0E9]">
+                {PROFILE.name}
+              </p>
+              <p className="mt-1.5 font-mono text-[11px] tracking-[0.2em] text-[#92949A]">
+                {PROFILE.role}
+              </p>
+            </div>
 
             <a
-              href="./S_S_Manikanda_Prabu_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sounds.warp()}
-              className="glass-panel inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/25 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+              href="#work"
+              className="editorial-link font-mono text-[11px] tracking-[0.24em] text-[#C6A46A] transition-colors duration-300 hover:text-[#F3F0E9]"
             >
-              <FileText className="h-4 w-4 text-emerald-400" />
-              Download Resume
+              <span>VIEW SELECTED WORK</span>
+              <ArrowDownRight className="h-4 w-4" />
             </a>
+          </motion.div>
+        </motion.div>
 
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sounds.click()}
-              className="glass-panel inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white"
-            >
-              <Github className="h-4 w-4 text-cyan-300" />
-              GitHub
-            </a>
-          </div>
-
-          {/* Interactive 3D Hint Badge */}
-          <div className="mt-4 inline-flex items-center gap-2 text-xs text-cyan-300/80 font-mono">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
-            <span>Interactive 3D Workspace: Click Monitor, Brain, or Cubes to explore</span>
-          </div>
+        <motion.div
+          style={
+            reducedMotion
+              ? undefined
+              : { y: sculptureY, opacity: sculptureOpacity }
+          }
+          className="relative h-[380px] w-full sm:h-[460px] lg:col-span-5 lg:h-[580px]"
+        >
+          <Suspense
+            fallback={
+              <div className="flex h-full w-full items-center justify-center">
+                <div className="h-56 w-56 animate-pulse rounded-full border border-[#C6A46A]/25 bg-[#111216]/60" />
+              </div>
+            }
+          >
+            <HeroChromeSculpture
+              reducedMotion={reducedMotion}
+              lowPower={lowPower}
+            />
+          </Suspense>
         </motion.div>
       </div>
 
-      {/* Bottom Camera & Theme Controls */}
-      <div className="relative z-10 mx-auto mb-6 flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 lg:flex-row sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {!lowPower && (
-            <div className="glass-panel flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5">
-              <span className="px-2 font-mono text-[11px] text-slate-400">
-                CAMERA:
-              </span>
-              {FOCUS_OPTIONS.map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    sounds.click();
-                    setFocus(id);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition ${
-                    focus === id
-                      ? "bg-cyan-500/25 text-cyan-200 ring-1 ring-cyan-400/50"
-                      : "text-slate-300 hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Zero-G Physics Toggle */}
-          {!lowPower && (
-            <button
-              type="button"
-              onClick={() => {
-                sounds.warp();
-                setZeroGravity((v) => !v);
+      <motion.a
+        href="#about"
+        initial={reducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.8 }}
+        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
+        aria-label="Scroll to About section"
+      >
+        <span className="font-mono text-[10px] tracking-[0.28em] text-[#92949A]">
+          SCROLL
+        </span>
+        <span className="relative h-10 w-px overflow-hidden bg-white/15">
+          {!reducedMotion && (
+            <motion.span
+              className="absolute left-0 top-0 h-4 w-full bg-[#C6A46A]"
+              animate={{ y: ["-100%", "260%"] }}
+              transition={{
+                duration: 1.8,
+                repeat: Infinity,
+                ease: "easeInOut",
               }}
-              title="Toggle Zero-Gravity Space Physics"
-              className={`inline-flex items-center gap-1.5 rounded-2xl px-3 py-2 font-mono text-xs font-medium transition ${
-                zeroGravity
-                  ? "bg-purple-500/30 text-purple-200 ring-2 ring-purple-400 shadow-lg shadow-purple-500/30"
-                  : "glass-panel text-slate-300 hover:text-white hover:border-cyan-400/50"
-              }`}
-            >
-              <Orbit className={`h-3.5 w-3.5 ${zeroGravity ? "animate-spin text-purple-300" : "text-cyan-400"}`} />
-              <span>Zero-G: {zeroGravity ? "ON" : "OFF"}</span>
-            </button>
+            />
           )}
-
-          {/* Theme Palette Switcher */}
-          {!lowPower && (
-            <div className="glass-panel flex items-center gap-1.5 rounded-2xl p-1.5">
-              <span className="flex items-center gap-1 px-2 font-mono text-[11px] text-slate-400">
-                <Palette className="h-3 w-3" />
-                THEME:
-              </span>
-              {THEME_OPTIONS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    sounds.success();
-                    onThemeChange(t.id);
-                  }}
-                  title={`Switch to ${t.label} 3D Lighting`}
-                  className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition ${
-                    theme === t.id
-                      ? "bg-white/15 text-white ring-1 ring-cyan-400/60"
-                      : "text-slate-400 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <span className={`h-2 w-2 rounded-full ${t.color}`} />
-                  <span className="hidden sm:inline">{t.label}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <a
-          href="#about"
-          onClick={() => sounds.click()}
-          className="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-950/70 px-4 py-2 text-xs text-slate-300 backdrop-blur-md transition hover:border-cyan-400/50 hover:text-cyan-200"
-        >
-          <span>Scroll to Specs</span>
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-cyan-400" />
-        </a>
-      </div>
+        </span>
+      </motion.a>
     </section>
   );
 }

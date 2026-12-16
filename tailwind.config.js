@@ -4,19 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: "#040611",
-        navy: "#090d20",
-        neonPurple: "#a855f7",
-        electricBlue: "#3b82f6",
-        cyberCyan: "#06b6d4",
+        noir: {
+          DEFAULT: "#08090B",
+          surface: "#111216",
+          elevated: "#16181E",
+        },
+        ivory: "#F3F0E9",
+        gold: {
+          DEFAULT: "#C6A46A",
+          soft: "rgba(198, 164, 106, 0.16)",
+          bright: "#DEC08A",
+        },
+        ash: "#92949A",
       },
       fontFamily: {
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "Fira Code", "Consolas", "monospace"],
+        serif: ["Cormorant Garamond", "Georgia", "serif"],
+        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "Consolas", "monospace"],
       },
-      boxShadow: {
-        neon: "0 0 30px rgba(6, 182, 212, 0.22), 0 0 60px rgba(168, 85, 247, 0.14)",
+      borderColor: {
+        hairline: "rgba(255, 255, 255, 0.12)",
       },
     },
   },

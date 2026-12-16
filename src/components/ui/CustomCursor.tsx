@@ -1,53 +1,70 @@
 import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor({ disabled }: { disabled: boolean }) {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [pointer, setPointer] = useState(false);
-  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hoveringInteractive, setHoveringInteractive] = useState(false);
+
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+
+  const springX = useSpring(cursorX, { stiffness: 420, damping: 32, mass: 0.4 });
+  const springY = useSpring(cursorY, { stiffness: 420, damping: 32, mass: 0.4 });
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine || disabled) {
-      setEnabled(false);
-      return;
-    }
-    setEnabled(true);
+    if (disabled) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    function onMove(e: MouseEvent) {
-      setPos({ x: e.clientX, y: e.clientY });
+    const onMove = (e: MouseEvent) => {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+      if (!visible) setVisible(true);
+
       const target = e.target as HTMLElement | null;
-      setPointer(
-        Boolean(target?.closest("a, button, [role='button'], input, textarea"))
-      );
-    }
+      const interactive = target?.closest("a, button, [role='button'], input, textarea");
+      setHoveringInteractive(Boolean(interactive));
+    };
+
+    const onLeave = () => setVisible(false);
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [disabled]);
+    document.addEventListener("mouseleave", onLeave);
 
-  if (!enabled) return null;
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+    };
+  }, [disabled, visible, cursorX, cursorY]);
+
+  if (disabled || !visible) return null;
 
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-400/70 transition-[width,height,border-color] duration-150"
-        style={{
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-          width: pointer ? 40 : 28,
-          height: pointer ? 40 : 28,
-          borderColor: pointer
-            ? "rgba(168, 85, 247, 0.9)"
-            : "rgba(34, 211, 238, 0.7)",
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[90] hidden md:block"
+      style={{
+        x: springX,
+        y: springY,
+        translateX: "-50%",
+        translateY: "-50%",
+      }}
+    >
+      <motion.div
+        animate={{
+          width: hoveringInteractive ? 44 : 28,
+          height: hoveringInteractive ? 44 : 28,
+          borderColor: hoveringInteractive
+            ? "rgba(198, 164, 106, 0.85)"
+            : "rgba(243, 240, 233, 0.35)",
+          backgroundColor: hoveringInteractive
+            ? "rgba(198, 164, 106, 0.08)"
+            : "transparent",
         }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-50 h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#22d3ee]"
-        style={{
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-        }}
-      />
-    </>
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="flex items-center justify-center rounded-full border"
+      >
+        <div className="h-1 w-1 rounded-full bg-[#C6A46A]" />
+      </motion.div>
+    </motion.div>
   );
 }

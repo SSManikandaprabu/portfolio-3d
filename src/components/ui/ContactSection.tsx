@@ -1,145 +1,254 @@
-import { useState } from "react";
-import { Check, Copy, ExternalLink, Github, Linkedin, Mail, Send } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { PROFILE } from "../../data/profile";
-import { SectionHeading } from "./SectionHeading";
-import { TiltCard } from "./TiltCard";
 
-export function ContactSection() {
+export function ContactSection({
+  reducedMotion,
+}: {
+  reducedMotion: boolean;
+}) {
   const [copied, setCopied] = useState(false);
-  const [subject, setSubject] = useState("Software Engineering Internship Inquiry");
-  const [message, setMessage] = useState("");
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [senderName, setSenderName] = useState("");
+  const [projectTopic, setProjectTopic] = useState("");
+  const [brief, setBrief] = useState("");
 
-  function copyEmail() {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
 
-  function handleSend(e: React.FormEvent) {
+  const handleComposeSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(message)}`;
-    window.location.href = mailto;
-  }
+    const subject = encodeURIComponent(
+      projectTopic.trim() || `Project Inquiry from ${senderName.trim() || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Hi Manikanda Prabu,\n\n${brief.trim()}\n\n— ${senderName.trim() || "Sent via Portfolio"}`
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6">
-      <SectionHeading
-        eyebrow="08 // Holographic Comms"
-        title="Connect With Me"
-        subtitle="Open to software engineering internships, AI/ML engineering collaborations, and full-stack builds."
-      />
+    <section
+      id="contact"
+      className="relative border-t border-white/12 bg-gradient-to-b from-[#08090B] to-[#050608] py-28 sm:py-36"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-[11px] tracking-[0.26em] text-[#C6A46A]">
+            06 / CONTACT
+          </span>
+          <span className="h-px flex-1 bg-white/12" />
+        </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <TiltCard className="p-7 lg:col-span-5" glowColor="cyan">
-          <h3 className="font-display text-xl font-bold text-white">
-            Direct Channels
-          </h3>
-          <p className="mt-2 text-sm text-slate-400">
-            Reach out directly via email or inspect repositories and credentials online.
-          </p>
+        <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="font-serif text-[clamp(3rem,6.8vw,6rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={reducedMotion ? false : { y: "100%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  HAVE AN IDEA?
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block italic font-normal text-[#C6A46A]"
+                  initial={reducedMotion ? false : { y: "100%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  LET&apos;S BUILD IT.
+                </motion.span>
+              </span>
+            </h2>
 
-          <div className="mt-6 space-y-3">
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
+            <p className="mt-7 max-w-xl text-base font-light leading-relaxed text-[#92949A]">
+              Open to software engineering internships, creative 3D web
+              collaborations, and ambitious full-stack product builds.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="flex items-center gap-3 text-sm text-cyan-200 hover:underline"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#C6A46A] px-7 py-3.5 font-mono text-[11px] tracking-[0.22em] text-[#08090B] transition-all duration-300 hover:bg-[#DEC08A]"
               >
-                <Mail className="h-4 w-4 text-cyan-400" />
-                {PROFILE.email}
+                <Mail className="h-4 w-4" />
+                <span>START A CONVERSATION</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
+
               <button
                 type="button"
-                onClick={copyEmail}
-                aria-label="Copy email address"
-                className="rounded-lg border border-slate-700 p-1.5 text-slate-300 transition hover:border-cyan-400 hover:text-white"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111216] px-6 py-3.5 font-mono text-[11px] tracking-[0.2em] text-[#F3F0E9] transition-colors duration-300 hover:border-[#C6A46A]"
               >
                 {copied ? (
-                  <Check className="h-4 w-4 text-emerald-400" />
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#C6A46A]" />
+                    <span className="text-[#C6A46A]">EMAIL COPIED</span>
+                  </>
                 ) : (
-                  <Copy className="h-4 w-4" />
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>COPY EMAIL</span>
+                  </>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setComposerOpen((v) => !v)}
+                className="font-mono text-[11px] tracking-[0.2em] text-[#92949A] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#F3F0E9]"
+              >
+                {composerOpen ? "CLOSE BRIEF" : "COMPOSE BRIEF"}
+              </button>
             </div>
+          </div>
+
+          <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-5">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="group flex items-center justify-between py-5 transition-colors hover:text-[#C6A46A]"
+            >
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#92949A]">
+                  EMAIL
+                </p>
+                <p className="mt-1 font-serif text-xl text-[#F3F0E9] group-hover:text-[#C6A46A] sm:text-2xl">
+                  {PROFILE.email}
+                </p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-[#92949A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A46A]" />
+            </a>
 
             <a
               href={PROFILE.githubUrl}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-400/50"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between py-5 transition-colors hover:text-[#C6A46A]"
             >
-              <span className="flex items-center gap-3">
-                <Github className="h-4 w-4 text-purple-300" />
-                github.com/{PROFILE.handle}
-              </span>
-              <ExternalLink className="h-4 w-4 text-slate-500" />
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#92949A]">
+                  GITHUB
+                </p>
+                <p className="mt-1 font-serif text-xl text-[#F3F0E9] group-hover:text-[#C6A46A] sm:text-2xl">
+                  github.com/{PROFILE.handle}
+                </p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-[#92949A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A46A]" />
             </a>
 
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-400/50"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between py-5 transition-colors hover:text-[#C6A46A]"
             >
-              <span className="flex items-center gap-3">
-                <Linkedin className="h-4 w-4 text-blue-400" />
-                LinkedIn — S.S. Manikanda Prabu
-              </span>
-              <ExternalLink className="h-4 w-4 text-slate-500" />
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.22em] text-[#92949A]">
+                  LINKEDIN
+                </p>
+                <p className="mt-1 font-serif text-xl text-[#F3F0E9] group-hover:text-[#C6A46A] sm:text-2xl">
+                  S. S. Manikanda Prabu
+                </p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-[#92949A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A46A]" />
             </a>
           </div>
-        </TiltCard>
+        </div>
 
-        <TiltCard className="p-7 lg:col-span-7" glowColor="purple">
-          <form onSubmit={handleSend} className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-white">
-              Quick Transmission
-            </h3>
-            <div>
-              <label
-                htmlFor="contact-subject"
-                className="mb-1.5 block font-mono text-xs text-slate-400"
-              >
-                SUBJECT
-              </label>
-              <input
-                id="contact-subject"
-                type="text"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                required
-                className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="mb-1.5 block font-mono text-xs text-slate-400"
-              >
-                MESSAGE
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write a message about an internship, collaboration, or project..."
-                required
-                className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+        <AnimatePresence>
+          {composerOpen && (
+            <motion.form
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onSubmit={handleComposeSubmit}
+              className="mt-12 overflow-hidden border border-white/12 bg-[#111216] p-6 sm:p-8"
             >
-              <Send className="h-4 w-4" />
-              Launch Email Client
-            </button>
-          </form>
-        </TiltCard>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[10px] tracking-[0.22em] text-[#92949A]"
+                  >
+                    YOUR NAME
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={senderName}
+                    onChange={(e) => setSenderName(e.target.value)}
+                    placeholder="Ada Lovelace"
+                    className="mt-2 w-full border-b border-white/15 bg-transparent py-2.5 text-sm text-[#F3F0E9] placeholder-[#92949A]/50 focus:border-[#C6A46A] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-topic"
+                    className="block font-mono text-[10px] tracking-[0.22em] text-[#92949A]"
+                  >
+                    SUBJECT / OPPORTUNITY
+                  </label>
+                  <input
+                    id="contact-topic"
+                    type="text"
+                    required
+                    value={projectTopic}
+                    onChange={(e) => setProjectTopic(e.target.value)}
+                    placeholder="SWE Internship / Creative Web Build"
+                    className="mt-2 w-full border-b border-white/15 bg-transparent py-2.5 text-sm text-[#F3F0E9] placeholder-[#92949A]/50 focus:border-[#C6A46A] focus:outline-none"
+                  />
+                </div>
+              </div>
+              <div className="mt-6">
+                <label
+                  htmlFor="contact-brief"
+                  className="block font-mono text-[10px] tracking-[0.22em] text-[#92949A]"
+                >
+                  PROJECT BRIEF OR MESSAGE
+                </label>
+                <textarea
+                  id="contact-brief"
+                  rows={3}
+                  required
+                  value={brief}
+                  onChange={(e) => setBrief(e.target.value)}
+                  placeholder="Share timeline, scope, or role details..."
+                  className="mt-2 w-full border-b border-white/15 bg-transparent py-2.5 text-sm text-[#F3F0E9] placeholder-[#92949A]/50 focus:border-[#C6A46A] focus:outline-none"
+                />
+              </div>
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C6A46A] px-6 py-2.5 font-mono text-[11px] tracking-[0.2em] text-[#08090B] transition-colors hover:bg-[#DEC08A]"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  <span>OPEN IN MAIL CLIENT</span>
+                </button>
+              </div>
+            </motion.form>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

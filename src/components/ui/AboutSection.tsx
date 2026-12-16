@@ -1,93 +1,133 @@
-import { motion } from "framer-motion";
-import { Briefcase, Code2, Cpu, GraduationCap, MapPin } from "lucide-react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { PROFILE } from "../../data/profile";
-import { SectionHeading } from "./SectionHeading";
-import { TiltCard } from "./TiltCard";
 
-export function AboutSection({ publicRepos }: { publicRepos: number }) {
-  const stats = [
-    { label: "B.Tech CSE CGPA", value: "8.44 / 10", icon: GraduationCap },
-    { label: "Public GitHub Repos", value: String(publicRepos), icon: Code2 },
-    { label: "Deployed Products", value: "7 Flagships", icon: Cpu },
-    { label: "Industry Internships", value: "4 Roles", icon: Briefcase },
-  ];
+export function AboutSection({
+  reducedMotion,
+}: {
+  reducedMotion: boolean;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [28, -28]);
 
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
-      <SectionHeading
-        eyebrow="01 // Identity & Vision"
-        title="About Me"
-        subtitle="Engineering privacy-first client-side systems, Polygon-backed verification platforms, and applied AI tools."
-      />
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
+          <div className="lg:col-span-5">
+            <span className="font-mono text-[11px] tracking-[0.28em] text-[#C6A46A]">
+              02 / ABOUT
+            </span>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="lg:col-span-7"
-        >
-          <TiltCard className="h-full p-7 sm:p-9" glowColor="cyan">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-cyan-300">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono">
-                <MapPin className="h-3.5 w-3.5" />
-                {PROFILE.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 font-mono text-purple-200">
-                SRM IST Chennai · 2024–2028
-              </span>
-            </div>
-
-            <p className="mt-6 text-base leading-relaxed text-slate-200 sm:text-lg">
-              {PROFILE.bio}
-            </p>
-
-            <div className="mt-6 grid gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 font-mono text-xs text-slate-300 sm:grid-cols-2">
-              <div>
-                <span className="text-slate-500">PRIMARY FOCUS:</span>
-                <p className="mt-1 text-cyan-300">
-                  Client-Side WASM · Full-Stack · Web3 · AI/ML
-                </p>
-              </div>
-              <div>
-                <span className="text-slate-500">AVAILABILITY:</span>
-                <p className="mt-1 text-emerald-300">
-                  Seeking Software Engineering Internships
-                </p>
-              </div>
-            </div>
-          </TiltCard>
-        </motion.div>
-
-        <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-          {stats.map((s, idx) => {
-            const Icon = s.icon;
-            return (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-              >
-                <TiltCard
-                  className="flex h-full flex-col justify-between p-5"
-                  glowColor={idx % 2 === 0 ? "purple" : "cyan"}
+            <h2 className="mt-6 font-serif text-[clamp(2.9rem,5.6vw,5rem)] font-normal leading-[0.94] tracking-[-0.02em] text-[#F3F0E9]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={reducedMotion ? false : { y: "100%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 ring-1 ring-cyan-400/30">
-                    <Icon className="h-5 w-5 text-cyan-300" />
-                  </div>
-                  <div className="mt-5">
-                    <p className="font-display text-2xl font-bold text-white sm:text-3xl">
-                      {s.value}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">{s.label}</p>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
+                  BEYOND
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block italic text-[#C6A46A]"
+                  initial={reducedMotion ? false : { y: "100%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  THE CODE.
+                </motion.span>
+              </span>
+            </h2>
+
+            <motion.div
+              style={reducedMotion ? undefined : { y: parallaxY }}
+              className="mt-12 border-l border-[#C6A46A]/45 pl-6"
+            >
+              <p className="font-serif text-xl italic leading-relaxed text-[#F3F0E9]/85 sm:text-2xl">
+                “Software should feel inevitable—architecturally sound beneath
+                the surface, and unmistakably human on the screen.”
+              </p>
+              <p className="mt-5 font-mono text-[10px] tracking-[0.24em] text-[#92949A]">
+                {PROFILE.education.institution.toUpperCase()} · CGPA{" "}
+                {PROFILE.education.cgpa}
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <motion.p
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xl font-light leading-relaxed text-[#F3F0E9]/90 sm:text-2xl"
+            >
+              I am a Computer Science and Engineering undergraduate at SRM
+              Institute of Science and Technology and a developer passionate
+              about building high-quality digital products.
+            </motion.p>
+
+            <motion.p
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-6 text-base font-light leading-relaxed text-[#92949A]"
+            >
+              From privacy-first browser runtimes and blockchain credential
+              registries to luxury 3D commerce and applied machine learning, I
+              approach every product as an end-to-end architectural discipline.
+            </motion.p>
+
+            <div className="mt-16 divide-y divide-white/10 border-y border-white/10">
+              {PROFILE.aboutPillars.map((pillar, idx) => (
+                <motion.div
+                  key={pillar.index}
+                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:items-baseline"
+                >
+                  <span className="font-mono text-[11px] tracking-[0.24em] text-[#C6A46A] sm:col-span-2">
+                    {pillar.index}
+                  </span>
+                  <h3 className="font-serif text-2xl font-normal text-[#F3F0E9] sm:col-span-4">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm font-light leading-relaxed text-[#92949A] sm:col-span-6">
+                    {pillar.detail}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
