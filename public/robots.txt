@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ssmanikandaprabu.github.io/portfolio-3d/sitemap.xml

@@ -51,8 +51,8 @@ export interface TimelineEntry {
 
 export const PROFILE = {
   monogram: "MP.",
-  name: "MANIKANDA PRABU",
-  displayName: "Manikanda Prabu",
+  name: "S S MANIKANDA PRABU",
+  displayName: "S S Manikanda Prabu",
   handle: "SSManikandaprabu",
   role: "CREATIVE DEVELOPER & FULL-STACK ENGINEER",
   positioning: "Creative Developer | Full-Stack Engineer | 3D Web Developer",
@@ -126,8 +126,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     ],
     year: "2025 – 2026",
     role: "Creator & Full-Stack Engineer",
-    liveUrl: "https://srm-note-finder.vercel.app",
-    githubUrl: "https://github.com/SSManikandaprabu/srm-note-finder",
+    liveUrl: "https://srmnotefinder.vercel.app",
+    githubUrl: "https://github.com/SSManikandaprabu/srm-note-finder-showcase",
     visualTheme: "srm",
     caseStudy: {
       overview:
