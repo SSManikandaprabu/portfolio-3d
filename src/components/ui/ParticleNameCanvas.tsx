@@ -16,7 +16,7 @@ const VERTEX_SHADER = `
     vColor = aColor;
     vAlpha = aAlpha;
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = clamp(aSize * (26.0 / max(1.0, -mvPosition.z)), 1.4, 4.2);
+    gl_PointSize = clamp(aSize * (31.0 / max(1.0, -mvPosition.z)), 1.6, 4.6);
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
@@ -43,7 +43,7 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     if (!container) return;
 
     const isMobile = window.innerWidth < 768;
-    const targetCount = isMobile ? 7500 : 18000;
+    const targetCount = isMobile ? 9000 : 24000;
 
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
@@ -111,10 +111,10 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     const sizes = new Float32Array(count);
     const alphas = new Float32Array(count);
 
-    // Gold -> Pink -> Lavender gradient
-    const cGold = new THREE.Color("#F4C46B");
-    const cPink = new THREE.Color("#F472B6");
-    const cLavender = new THREE.Color("#C4B5FD");
+    // Luminous Gold -> Rose-Pink -> Electric Lavender gradient
+    const cGold = new THREE.Color("#FFE08A");
+    const cPink = new THREE.Color("#FF70B8");
+    const cLavender = new THREE.Color("#CFC0FF");
     const tmpColor = new THREE.Color();
 
     const worldW = isMobile ? 10.6 : 14.8;
@@ -145,8 +145,8 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
       colors[i * 3 + 1] = Math.min(1, tmpColor.g * jitter);
       colors[i * 3 + 2] = Math.min(1, tmpColor.b * jitter);
 
-      sizes[i] = isMobile ? 1.15 + Math.random() * 0.9 : 0.95 + Math.random() * 0.95;
-      alphas[i] = 0.72 + Math.random() * 0.28;
+      sizes[i] = isMobile ? 1.25 + Math.random() * 0.95 : 1.08 + Math.random() * 1.0;
+      alphas[i] = 0.80 + Math.random() * 0.20;
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -166,6 +166,32 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
 
     const points = new THREE.Points(geometry, material);
     scene.add(points);
+
+    // Subtle floating ambient dust stars for cinematic depth
+    const starCount = isMobile ? 60 : 130;
+    const starPos = new Float32Array(starCount * 3);
+    const starCol = new Float32Array(starCount * 3);
+    const starSize = new Float32Array(starCount);
+    const starAlpha = new Float32Array(starCount);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 28;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+      starPos[i * 3 + 2] = -2 - Math.random() * 12;
+      const pick = Math.random();
+      const sc = pick < 0.45 ? cGold : pick < 0.75 ? cPink : cLavender;
+      starCol[i * 3] = sc.r;
+      starCol[i * 3 + 1] = sc.g;
+      starCol[i * 3 + 2] = sc.b;
+      starSize[i] = 0.8 + Math.random() * 1.6;
+      starAlpha[i] = 0.16 + Math.random() * 0.34;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute("aColor", new THREE.BufferAttribute(starCol, 3));
+    starGeo.setAttribute("aSize", new THREE.BufferAttribute(starSize, 1));
+    starGeo.setAttribute("aAlpha", new THREE.BufferAttribute(starAlpha, 1));
+    const stars = new THREE.Points(starGeo, material);
+    scene.add(stars);
 
     // Cursor / touch tracking in world coordinates
     const pointer = new THREE.Vector2(9999, 9999);
@@ -282,6 +308,8 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
       vxPointer *= 0.85;
       vyPointer *= 0.85;
       posAttr.needsUpdate = true;
+      stars.rotation.z += 0.00025;
+      stars.position.y = Math.sin(performance.now() * 0.0004) * 0.25;
       renderer.render(scene, camera);
     };
 
@@ -304,6 +332,7 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);
       geometry.dispose();
+      starGeo.dispose();
       material.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
