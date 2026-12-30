@@ -22,8 +22,11 @@ export function App() {
   };
 
   useEffect(() => {
-    if ("scrollRestoration" in window.history && !window.location.hash) {
+    if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 

@@ -5,12 +5,7 @@ interface PaperBurnRevealProps {
 }
 
 export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
-  const [visible, setVisible] = useState(() => {
-    if (reducedMotion || typeof window === "undefined") return false;
-    // Don't play the full-screen burn over deep-linked #section URLs or mid-page reloads
-    if (window.location.hash && window.location.hash !== "#front") return false;
-    return true;
-  });
+  const [visible, setVisible] = useState(!reducedMotion);
   const [fading, setFading] = useState(false);
   const [textOpacity, setTextOpacity] = useState(1);
   const [textLift, setTextLift] = useState(0);
