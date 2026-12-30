@@ -184,6 +184,7 @@ export function KoiPondCanvas({
     ];
 
     const ripples: Ripple[] = [];
+    let rippleTarget: { x: number; y: number; until: number } | null = null;
     let time = 0;
 
     const addRipple = (x: number, y: number, maxR = 135) => {
@@ -191,11 +192,14 @@ export function KoiPondCanvas({
     };
 
     const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("a, button")) return;
       const rect = section.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      addRipple(x, y, 160);
+      addRipple(x, y, 165);
       window.setTimeout(() => addRipple(x, y, 120), 150);
+      rippleTarget = { x, y, until: performance.now() + 3600 };
     };
 
     section.addEventListener("click", onClick);
@@ -209,6 +213,7 @@ export function KoiPondCanvas({
       }
       rafId = window.requestAnimationFrame(tick);
       time += 0.016;
+      const now = performance.now();
       ctx.clearRect(0, 0, width, height);
 
       // Subtle concentric golden water ripples
@@ -230,18 +235,32 @@ export function KoiPondCanvas({
       }
 
       fishes.forEach((koi, idx) => {
-        // Serene autonomous figure-8 swim paths — never spins toward cursor or touch
-        const tx = width * (0.5 + Math.sin(time * (0.18 + idx * 0.04) + koi.freqOffset) * 0.38);
-        const ty = height * (0.5 + Math.sin(time * (0.12 + idx * 0.03) + koi.freqOffset * 0.85) * 0.34);
+        const attracting = Boolean(rippleTarget && now < rippleTarget.until);
+        const tx = attracting
+          ? rippleTarget!.x + koi.offsetX * 0.55
+          : width * (0.5 + Math.sin(time * (0.18 + idx * 0.04) + koi.freqOffset) * 0.38);
+        const ty = attracting
+          ? rippleTarget!.y + koi.offsetY * 0.55
+          : height * (0.5 + Math.sin(time * (0.12 + idx * 0.03) + koi.freqOffset * 0.85) * 0.34);
 
-        const desiredAng = Math.atan2(ty - koi.y, tx - koi.x);
-        let diff = desiredAng - koi.angle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        koi.angle += Math.max(-0.025, Math.min(0.025, diff * 0.025));
+        const dxT = tx - koi.x;
+        const dyT = ty - koi.y;
+        const distT = Math.hypot(dxT, dyT);
 
-        koi.x += Math.cos(koi.angle) * koi.baseSpeed;
-        koi.y += Math.sin(koi.angle) * koi.baseSpeed;
+        // Glide smoothly toward the ripple only when far enough away — never spins in place
+        if (distT > 110) {
+          const desiredAng = Math.atan2(dyT, dxT);
+          let diff = desiredAng - koi.angle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          koi.angle += Math.max(-0.03, Math.min(0.03, diff * 0.025));
+        }
+
+        const desiredSpeed = attracting && distT > 120 ? koi.baseSpeed * 1.65 : koi.baseSpeed;
+        koi.speed += (desiredSpeed - koi.speed) * 0.04;
+
+        koi.x += Math.cos(koi.angle) * koi.speed;
+        koi.y += Math.sin(koi.angle) * koi.speed;
 
         if (Math.random() < 0.008) {
           addRipple(koi.x + Math.cos(koi.angle) * (koi.drawHeight * 0.38), koi.y + Math.sin(koi.angle) * (koi.drawHeight * 0.38), 52);
