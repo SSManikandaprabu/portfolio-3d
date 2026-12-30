@@ -7,6 +7,7 @@ interface PaperBurnRevealProps {
 export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const [visible, setVisible] = useState(!reducedMotion);
   const [fading, setFading] = useState(false);
+  const [markOpacity, setMarkOpacity] = useState(1);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -75,8 +76,19 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   if (!visible) return null;
 
   const dismiss = () => {
+    setMarkOpacity(0);
     setFading(true);
     window.setTimeout(() => setVisible(false), 260);
+  };
+
+  const handleTimeUpdate = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.currentTime >= 3.2) {
+      setMarkOpacity(0);
+    } else if (v.currentTime >= 1.8) {
+      setMarkOpacity(1 - (v.currentTime - 1.8) / 1.4);
+    }
   };
 
   return (
@@ -92,10 +104,27 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         muted
         playsInline
         preload="auto"
+        onTimeUpdate={handleTimeUpdate}
         onEnded={dismiss}
         onError={() => setVisible(false)}
         className="h-full w-full object-cover"
       />
+
+      {/* Minimal antique-gold editorial stamp placed on the upper paper (never overlaps particle hero) */}
+      {markOpacity > 0.01 && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-[18%] flex flex-col items-center text-center transition-opacity duration-200"
+          style={{ opacity: markOpacity }}
+        >
+          <span className="font-serif text-5xl font-medium italic tracking-[0.06em] text-[#7A5B2B] sm:text-6xl">
+            MP.
+          </span>
+          <span className="mt-3 h-px w-14 bg-[#7A5B2B]/55" />
+          <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#3F362B]/80">
+            Portfolio Edition &nbsp;·&nbsp; 2026
+          </span>
+        </div>
+      )}
 
       <button
         type="button"
