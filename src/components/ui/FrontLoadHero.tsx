@@ -236,50 +236,6 @@ export function FrontLoadHero({
           padding: "0 24px",
         }}
       >
-        {/* Brand lockup */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "10px",
-            marginBottom: "26px",
-            paddingTop: "42px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <span
-              style={{
-                fontSize: "15px",
-                fontWeight: 500,
-                letterSpacing: "0.28em",
-                textTransform: "uppercase",
-                color: "#fff",
-                fontFamily: "'Inter', sans-serif",
-                paddingLeft: "0.28em",
-              }}
-            >
-              Manikanda Prabu
-            </span>
-          </div>
-          <span
-            style={{
-              fontSize: "10px",
-              fontWeight: 500,
-              letterSpacing: "0.34em",
-              textTransform: "uppercase",
-              color: "rgba(255,255,255,0.65)",
-              fontFamily: "'Inter', sans-serif",
-              paddingLeft: "0.34em",
-            }}
-          >
-            Presents
-          </span>
-        </motion.div>
-
         {/* Accessible hidden real H1 while particles render the visual name */}
         <h1 className="sr-only">S S MANIKANDA PRABU</h1>
         <div
