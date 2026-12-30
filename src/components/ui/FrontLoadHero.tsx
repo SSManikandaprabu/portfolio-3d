@@ -240,7 +240,7 @@ export function FrontLoadHero({
         <h1 className="sr-only">S S MANIKANDA PRABU</h1>
         <div
           aria-hidden="true"
-          style={{ height: "clamp(150px, 28vh, 260px)", width: "100%" }}
+          style={{ height: "clamp(250px, 38vh, 350px)", width: "100%" }}
         />
 
         {/* Italic subtitle */}
@@ -249,7 +249,7 @@ export function FrontLoadHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.42, ease: "easeOut" }}
           style={{
-            margin: "24px 0 0",
+            margin: "28px 0 0",
             maxWidth: "520px",
             fontFamily: "'Playfair Display', Georgia, serif",
             fontStyle: "italic",

@@ -123,7 +123,7 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     for (let i = 0; i < count; i++) {
       const p = rawPts[i];
       const hx = (p.x / cw - 0.5) * worldW + (Math.random() - 0.5) * 0.025;
-      const hy = -(p.y / ch - 0.5) * worldH + 0.55 + (Math.random() - 0.5) * 0.025;
+      const hy = -(p.y / ch - 0.5) * worldH + 1.15 + (Math.random() - 0.5) * 0.025;
       const hz = (Math.random() - 0.5) * 0.25;
 
       home[i * 3] = hx;
