@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { PROFILE } from "./data/profile";
-import { CustomCursor } from "./components/ui/CustomCursor";
 import { PaperBurnReveal } from "./components/ui/PaperBurnReveal";
 import { Navbar } from "./components/ui/Navbar";
 import { FrontLoadHero } from "./components/ui/FrontLoadHero";
@@ -37,7 +36,6 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#08090B] text-[#F3F0E9]">
       <PaperBurnReveal reducedMotion={reducedMotion} />
-      <CustomCursor disabled={reducedMotion || lowPower} />
       <Navbar
         lowPower={lowPower}
         onToggleLowPower={() => setLowPower((v) => !v)}
