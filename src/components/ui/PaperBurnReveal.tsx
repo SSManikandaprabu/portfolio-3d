@@ -81,17 +81,19 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   if (!visible) return null;
 
   const dismiss = () => {
+    setTextOpacity(0);
     setFading(true);
+    window.scrollTo({ top: 0, behavior: "auto" });
     window.setTimeout(() => setVisible(false), 320);
   };
 
-  // Frame-lock the letterpress ink opacity to the burn line crossing the center (video time 0..8s)
+  // Smoothly fade out the letterpress text well BEFORE the burn exposes the particle hero
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (!video) return;
     const t = video.currentTime;
-    const fadeStart = 2.5;
-    const fadeEnd = 4.6;
+    const fadeStart = 1.1;
+    const fadeEnd = 2.3;
     if (t <= fadeStart) {
       setTextOpacity(1);
       setTextLift(0);
@@ -125,26 +127,28 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       />
 
       {/* Letterpress typography etched on the cream cotton paper */}
-      <div
-        className="pointer-events-none fixed inset-0 flex flex-col items-center justify-center px-6 text-center"
-        style={{
-          opacity: textOpacity,
-          transform: `translateY(${textLift}px)`,
-          transition: "opacity 120ms linear, transform 120ms linear",
-        }}
-      >
-        <span className="mb-3 font-serif text-sm italic tracking-[0.28em] text-[#8E6D3B] sm:text-base">
-          MP.
-        </span>
-        <span className="mb-5 h-px w-16 bg-[#8E6D3B]/60" />
-        <p className="font-serif text-[clamp(1.75rem,4.6vw,3.6rem)] font-semibold uppercase leading-[1.08] tracking-[0.14em] text-[#1A1612]/90">
-          S S MANIKANDA
-          <span className="block text-[#7A5B2B]">PRABU</span>
-        </p>
-        <span className="mt-5 font-mono text-[10px] uppercase tracking-[0.34em] text-[#4E4538]/80 sm:text-[11px]">
-          Software Developer &nbsp;·&nbsp; Portfolio Edition
-        </span>
-      </div>
+      {textOpacity > 0.01 && (
+        <div
+          className="pointer-events-none fixed inset-0 flex flex-col items-center justify-center px-6 text-center"
+          style={{
+            opacity: textOpacity,
+            transform: `translateY(${textLift}px)`,
+            transition: "opacity 220ms ease-out, transform 220ms ease-out",
+          }}
+        >
+          <span className="mb-3 font-serif text-sm italic tracking-[0.28em] text-[#8E6D3B] sm:text-base">
+            MP.
+          </span>
+          <span className="mb-5 h-px w-16 bg-[#8E6D3B]/60" />
+          <p className="font-serif text-[clamp(1.75rem,4.6vw,3.6rem)] font-semibold uppercase leading-[1.08] tracking-[0.14em] text-[#1A1612]/90">
+            S S MANIKANDA
+            <span className="block text-[#7A5B2B]">PRABU</span>
+          </p>
+          <span className="mt-5 font-mono text-[10px] uppercase tracking-[0.34em] text-[#4E4538]/80 sm:text-[11px]">
+            Software Developer &nbsp;·&nbsp; Portfolio Edition
+          </span>
+        </div>
+      )}
 
       {/* Positioned top-right to avoid overlapping bottom-bar navigation links */}
       <button
