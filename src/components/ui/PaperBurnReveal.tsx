@@ -57,7 +57,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         preload="auto"
         onEnded={dismiss}
         onError={() => setVisible(false)}
-        className="h-full w-full object-cover scale-[1.10]"
+        className="h-full w-full object-cover"
       />
       <button
         type="button"
