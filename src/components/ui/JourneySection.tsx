@@ -1,12 +1,14 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TIMELINE_ENTRIES } from "../../data/profile";
+import { KoiPondCanvas } from "./KoiPondCanvas";
 
 export function JourneySection({
   reducedMotion,
 }: {
   reducedMotion: boolean;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -18,9 +20,11 @@ export function JourneySection({
   return (
     <section
       id="journey"
-      className="relative border-t border-white/12 bg-gradient-to-b from-[#111216] via-[#0B0C0F] to-[#08090B] py-28 sm:py-36"
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-white/12 bg-gradient-to-b from-[#111216] via-[#0B0C0F] to-[#08090B] py-28 sm:py-36"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <KoiPondCanvas reducedMotion={reducedMotion} sectionRef={sectionRef} />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
