@@ -71,11 +71,10 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
       stateRef.current.hover = true;
 
       if (Math.abs(dx) > 2) {
-        stateRef.current.dir = dx < 0 ? -1 : 1;
         stateRef.current.targetSpeed = Math.min(2.1, 1.05 + Math.abs(dx) * 0.045);
         const localX = e.clientX - rect.left;
         const localY = Math.min(rect.height - 16, Math.max(rect.height * 0.55, e.clientY - rect.top));
-        if (Math.random() < 0.45) spawnDust(localX, localY, 2, stateRef.current.dir);
+        if (Math.random() < 0.45) spawnDust(localX, localY, 2, 1);
       }
       setInteracted(true);
     };
@@ -118,7 +117,7 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
       }
 
       const scale = isBoost ? 1.08 : s.hover ? 1.04 : 1.0;
-      video.style.transform = `translate3d(${s.currentX.toFixed(1)}px, 0, 0) scaleX(${s.dir}) scale(${scale})`;
+      video.style.transform = `translate3d(${s.currentX.toFixed(1)}px, 0, 0) scale(${scale})`;
       video.style.filter = isBoost
         ? "invert(1) sepia(0.38) brightness(1.08) contrast(1.26)"
         : s.hover
