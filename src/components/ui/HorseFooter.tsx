@@ -176,17 +176,17 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/12 bg-[#050608] pt-6">
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 font-mono text-[11px] tracking-[0.2em] text-[#92949A] sm:flex-row lg:px-12">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 pb-4 font-mono text-[11px] tracking-[0.2em] text-[#92949A] sm:flex-row lg:px-12">
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
         <p className="text-[#C6A46A]">{PROFILE.positioning.toUpperCase()}</p>
       </div>
 
-      {/* Interactive running horse silhouette stage — framed tightly onto stagecoach & horses */}
+      {/* Interactive running horse silhouette stage — sits cleanly below copyright bar */}
       <div
         ref={wrapRef}
-        className="relative mx-auto -mt-8 h-36 w-full cursor-pointer select-none overflow-hidden sm:-mt-10 sm:h-44 md:h-48"
+        className="relative mx-auto h-36 w-full cursor-pointer select-none overflow-hidden sm:h-44 md:h-48"
         title="Move cursor to steer & accelerate · Click to gallop"
       >
         <video
