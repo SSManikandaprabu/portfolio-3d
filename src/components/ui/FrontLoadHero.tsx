@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../../data/profile";
 import { ParticleNameCanvas } from "./ParticleNameCanvas";
@@ -13,110 +13,11 @@ const footerLabel: CSSProperties = {
   textDecoration: "none",
 };
 
-function HomeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M11.3 4.6 L4.7 10.1 c-.44.37-.7.92-.7 1.5 V19 a1.6 1.6 0 001.6 1.6 H9 v-4.4 a3 3 0 016 0 V20.6 h3.4 A1.6 1.6 0 0020 19 v-7.4 c0-.58-.26-1.13-.7-1.5 L12.7 4.6 a1.1 1.1 0 00-1.4 0 Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function WorkIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="8.4" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M8.5 12.2 L11 14.7 L15.6 9.7"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ExpertiseIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <rect
-        x="4"
-        y="5.5"
-        width="16"
-        height="15"
-        rx="2.6"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path d="M4 9.6 H20" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M8.5 3.6 V6.4 M15.5 3.6 V6.4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <g fill="currentColor">
-        <circle cx="8.4" cy="13" r="0.9" />
-        <circle cx="12" cy="13" r="0.9" />
-        <circle cx="15.6" cy="13" r="0.9" />
-        <circle cx="8.4" cy="16.6" r="0.9" />
-        <circle cx="12" cy="16.6" r="0.9" />
-        <circle cx="15.6" cy="16.6" r="0.9" />
-      </g>
-    </svg>
-  );
-}
-
-function ContactIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <circle cx="11" cy="13" r="7.4" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="11" cy="13" r="3.3" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M11 13 L19 5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M15.5 5 H19 V8.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-const DOCK_ITEMS = [
-  { key: "home", label: "Home", href: "#front", Icon: HomeIcon },
-  { key: "work", label: "Selected Work", href: "#work", Icon: WorkIcon },
-  {
-    key: "expertise",
-    label: "Expertise",
-    href: "#expertise",
-    Icon: ExpertiseIcon,
-  },
-  { key: "contact", label: "Contact", href: "#contact", Icon: ContactIcon },
-];
-
 export function FrontLoadHero({
   reducedMotion,
 }: {
   reducedMotion: boolean;
 }) {
-  const [active, setActive] = useState("home");
-
-  const handleDockClick = (key: string, href: string) => {
-    setActive(key);
-    const target = document.querySelector(href);
-    target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-  };
-
   return (
     <section
       id="front"
@@ -129,85 +30,6 @@ export function FrontLoadHero({
           "radial-gradient(ellipse 75% 65% at 50% 48%, #1A0E24 0%, #0D0612 58%, #07030A 100%)",
       }}
     >
-      {/* Floating glass icon dock */}
-      <div
-        style={{
-          position: "absolute",
-          top: "26px",
-          left: 0,
-          right: 0,
-          zIndex: 30,
-          display: "flex",
-          justifyContent: "center",
-          padding: "0 20px",
-        }}
-      >
-        <motion.nav
-          aria-label="Exhibition quick navigation"
-          initial={reducedMotion ? false : { opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "5px 10px",
-            borderRadius: "999px",
-            background: "rgba(255,255,255,0.07)",
-            border: "1px solid rgba(255,255,255,0.14)",
-            backdropFilter: "blur(22px)",
-            WebkitBackdropFilter: "blur(22px)",
-            boxShadow:
-              "0 12px 44px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.16)",
-          }}
-        >
-          {DOCK_ITEMS.map(({ key, label, href, Icon }) => {
-            const isActive = active === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => handleDockClick(key, href)}
-                aria-label={label}
-                title={label}
-                style={{
-                  position: "relative",
-                  width: "58px",
-                  height: "30px",
-                  borderRadius: "999px",
-                  border: "none",
-                  background: "transparent",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: isActive ? "#fff" : "rgba(255,255,255,0.62)",
-                  transition: "color 0.2s ease",
-                }}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="dock-active"
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      borderRadius: "999px",
-                      background: "rgba(0,0,0,0.34)",
-                      border: "1px solid rgba(255,255,255,0.07)",
-                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
-                    }}
-                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  />
-                )}
-                <span style={{ position: "relative", zIndex: 1, display: "flex" }}>
-                  <Icon />
-                </span>
-              </button>
-            );
-          })}
-        </motion.nav>
-      </div>
-
       {/* GPU Three.js particle text */}
       <ParticleNameCanvas reducedMotion={reducedMotion} />
 
