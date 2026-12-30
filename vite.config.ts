@@ -5,11 +5,13 @@ export default defineConfig({
   plugins: [react()],
   base: "./",
   build: {
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ["three", "@react-three/fiber", "@react-three/drei"],
-          motion: ["framer-motion"],
+          "three-core": ["three"],
+          "r3f": ["@react-three/fiber", "@react-three/drei"],
+          "motion": ["framer-motion"],
         },
       },
     },
