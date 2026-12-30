@@ -39,6 +39,12 @@ export function HeroSection({
         style={{ mixBlendMode: "screen" }}
       />
 
+      {/* Seamless top edge fade melting from FrontLoadHero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-[#08090B] to-transparent"
+      />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

@@ -289,6 +289,22 @@ export function FrontLoadHero({
         </motion.a>
       </div>
 
+      {/* Seamless bottom melt into HeroSection #08090B */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: "150px",
+          pointerEvents: "none",
+          background:
+            "linear-gradient(to bottom, rgba(8,9,11,0) 0%, rgba(8,9,11,0.72) 55%, #08090B 100%)",
+          zIndex: 6,
+        }}
+      />
+
       {/* Bottom footer bar */}
       <motion.div
         initial={reducedMotion ? false : { opacity: 0 }}
