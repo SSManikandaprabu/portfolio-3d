@@ -27,7 +27,7 @@ function createJelly(x: number, y: number, scale: number, phase: number): Jellyf
   const numT = 7;
   const tentacles = [];
   for (let i = 0; i < numT; i++) {
-    const spread = numT === 1 ? 0 : (i / (numT - 1)) * 2 - 1;
+    const spread = (i / (numT - 1)) * 2 - 1;
     const pts = [];
     const segs = 12;
     for (let s = 0; s < segs; s++) {
