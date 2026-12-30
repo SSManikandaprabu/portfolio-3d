@@ -67,50 +67,67 @@ function drawButterfly(
   const drawHalfW = dw / 2;
 
   const flap = realWingFlap(time, b.flapRate, b.flapPhase, resting);
-  // Subtle perspective skew/foreshortening on wingbeat + gentle body bob
-  const liftY = resting ? 0 : (1 - flap) * -5.5;
-  const scaleBody = resting ? 1.0 : 0.96 + flap * 0.06;
+  // Real 3D wing elevation angle (0 = flat open, ~1.18 rad = raised high toward camera)
+  const wingTilt = (1 - flap) * 0.24;
+  // Signature Morpho physics: wings lift the body slightly on downstroke, drop slightly on upstroke
+  const liftY = resting ? 0 : (1 - flap) * -7.5;
+  const bodyScale = resting ? 1.0 : 0.96 + (1 - flap) * 0.08;
+  // Iridescent specular flash: brightest electric sapphire when angled flat toward overhead light!
+  const glint = resting ? 0.14 : Math.pow(flap, 2.2) * 0.34;
 
-  // 1. Soft depth shadow below butterfly (moves further away as it lifts higher!)
+  // 1. Soft depth shadow below butterfly (expands & shifts down as butterfly rises!)
   if (shadow) {
-    const shOff = resting ? 8 : 26 + (1 - flap) * 14;
+    const shOff = resting ? 7 : 32 + (1 - flap) * 20;
+    const shScale = resting ? 0.98 : 0.90 + flap * 0.08;
     ctx.save();
-    ctx.translate(b.x + shOff * 0.72, b.y + shOff);
+    ctx.translate(b.x + shOff * 0.65, b.y + shOff);
     ctx.rotate(b.angle + Math.PI / 2);
-    ctx.globalAlpha = (resting ? 0.22 : 0.13) * b.opacity;
+    ctx.globalAlpha = (resting ? 0.24 : 0.11 + flap * 0.05) * b.opacity;
     ctx.save();
-    ctx.scale(flap * 0.96, 0.96);
+    ctx.transform(flap * shScale, -wingTilt * 0.25, 0, shScale, 0, 0);
     ctx.drawImage(shadow, 0, 0, halfW, ih, -drawHalfW, -dh / 2, drawHalfW, dh);
     ctx.restore();
     ctx.save();
-    ctx.scale(flap * 0.96, 0.96);
+    ctx.transform(flap * shScale, wingTilt * 0.25, 0, shScale, 0, 0);
     ctx.drawImage(shadow, halfW, 0, halfW, ih, 0, -dh / 2, drawHalfW, dh);
     ctx.restore();
     ctx.restore();
   }
 
-  // 2. Iridescent Blue Morpho body + split hinged wings
+  // 2. Photorealistic Blue Morpho with true 3D oblique wing skew & iridescent flash
   ctx.save();
   ctx.translate(b.x, b.y + liftY);
-  ctx.rotate(b.angle + Math.PI / 2 + b.bank * 0.22);
-  ctx.scale(scaleBody, scaleBody);
+  ctx.rotate(b.angle + Math.PI / 2 + b.bank * 0.25);
+  ctx.scale(bodyScale, bodyScale);
   ctx.globalAlpha = b.opacity;
 
-  // Slight bank asymmetry makes turning look genuinely 3D
-  const leftFlap = Math.max(0.28, Math.min(1.0, flap * (1 + b.bank * 0.14)));
-  const rightFlap = Math.max(0.28, Math.min(1.0, flap * (1 - b.bank * 0.14)));
+  const leftFlap = Math.max(0.24, Math.min(1.0, flap * (1 + b.bank * 0.16)));
+  const rightFlap = Math.max(0.24, Math.min(1.0, flap * (1 - b.bank * 0.16)));
 
-  // Left wing
+  // Left wing (true 2.5D hinge skew + foreshorten)
   ctx.save();
-  ctx.scale(leftFlap, 1);
+  ctx.transform(leftFlap, -wingTilt, 0, 1 + wingTilt * 0.18, 0, 0);
   ctx.drawImage(img, 0, 0, halfW, ih, -drawHalfW, -dh / 2, drawHalfW, dh);
   ctx.restore();
 
-  // Right wing
+  // Right wing (mirrored 2.5D hinge skew + foreshorten)
   ctx.save();
-  ctx.scale(rightFlap, 1);
+  ctx.transform(rightFlap, wingTilt, 0, 1 + wingTilt * 0.18, 0, 0);
   ctx.drawImage(img, halfW, 0, halfW, ih, 0, -dh / 2, drawHalfW, dh);
   ctx.restore();
+
+  // Iridescent sapphire flash sheen when wings catch overhead light
+  if (glint > 0.08) {
+    ctx.globalCompositeOperation = "screen";
+    const sheen = ctx.createRadialGradient(0, -dh * 0.08, 2, 0, 0, drawHalfW * 1.15);
+    sheen.addColorStop(0, `rgba(120, 210, 255, ${(glint * 0.65).toFixed(3)})`);
+    sheen.addColorStop(0.55, `rgba(56, 152, 248, ${(glint * 0.22).toFixed(3)})`);
+    sheen.addColorStop(1, "rgba(56, 152, 248, 0)");
+    ctx.fillStyle = sheen;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, drawHalfW * flap, dh * 0.45, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   ctx.restore();
 }
