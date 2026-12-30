@@ -10,13 +10,39 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Always guarantee normal scrolling is never trapped
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
-
     if (reducedMotion || !visible || fading) {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       return;
     }
+
+    // Snap immediately to top so the burn always reveals the particle hero
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    // Lock scroll cleanly while the lightweight (0.51MB, ~4s) burn runs
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
+    const blockScroll = (e: Event) => {
+      e.preventDefault();
+    };
+    const blockKeys = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "ArrowUp" ||
+        e.key === "PageDown" ||
+        e.key === "PageUp" ||
+        e.key === " " ||
+        e.key === "Home" ||
+        e.key === "End"
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", blockScroll, { passive: false });
+    window.addEventListener("touchmove", blockScroll, { passive: false });
+    window.addEventListener("keydown", blockKeys, { passive: false });
 
     const video = videoRef.current;
     if (video) {
@@ -30,14 +56,17 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       }
     }
 
-    // Hard safety fallback so the overlay clears smoothly within 4.5s
+    // Guaranteed unlock safety timer
     const safety = window.setTimeout(() => {
       setFading(true);
       window.setTimeout(() => setVisible(false), 260);
-    }, 4500);
+    }, 4400);
 
     return () => {
       window.clearTimeout(safety);
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      window.removeEventListener("keydown", blockKeys);
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };
@@ -47,8 +76,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
 
   const dismiss = () => {
     setFading(true);
-    window.scrollTo({ top: 0, behavior: "auto" });
-    window.setTimeout(() => setVisible(false), 300);
+    window.setTimeout(() => setVisible(false), 260);
   };
 
   return (
