@@ -175,18 +175,18 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
   }, [reducedMotion]);
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/12 bg-[#050608] pt-8">
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 pb-4 font-mono text-[11px] tracking-[0.2em] text-[#92949A] sm:flex-row lg:px-12">
+    <footer className="relative overflow-hidden border-t border-white/12 bg-[#050608] pt-6">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 font-mono text-[11px] tracking-[0.2em] text-[#92949A] sm:flex-row lg:px-12">
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
         <p className="text-[#C6A46A]">{PROFILE.positioning.toUpperCase()}</p>
       </div>
 
-      {/* Interactive running horse silhouette stage */}
+      {/* Interactive running horse silhouette stage — framed tightly onto stagecoach & horses */}
       <div
         ref={wrapRef}
-        className="relative mx-auto -mt-2 h-48 w-full cursor-pointer select-none overflow-hidden sm:h-60 md:h-72"
+        className="relative mx-auto -mt-8 h-36 w-full cursor-pointer select-none overflow-hidden sm:-mt-10 sm:h-44 md:h-48"
         title="Move cursor to steer & accelerate · Click to gallop"
       >
         <video
@@ -199,7 +199,7 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
           preload="metadata"
           disablePictureInPicture
           aria-hidden="true"
-          className="h-full w-full object-cover object-[50%_40%] opacity-90 transition-opacity duration-300"
+          className="h-full w-full object-cover object-[50%_92%] opacity-90 transition-opacity duration-300"
           style={{
             filter: "invert(1) sepia(0.20) brightness(0.92) contrast(1.16)",
             mixBlendMode: "screen",
@@ -213,14 +213,14 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
           className="pointer-events-none absolute inset-0 h-full w-full"
         />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#050608] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#050608] to-transparent" />
 
         <div
-          className={`pointer-events-none absolute bottom-3 right-6 font-mono text-[10px] uppercase tracking-[0.24em] transition-opacity duration-500 ${
+          className={`pointer-events-none absolute right-6 top-10 font-mono text-[10px] uppercase tracking-[0.24em] transition-opacity duration-500 ${
             boosted
               ? "text-[#C6A46A] opacity-100"
               : interacted
-              ? "text-[#92949A]/60 opacity-40"
+              ? "text-[#92949A]/60 opacity-45"
               : "text-[#92949A]/85 opacity-100"
           }`}
         >
