@@ -7,12 +7,10 @@ interface PaperBurnRevealProps {
 export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const [visible, setVisible] = useState(!reducedMotion);
   const [fading, setFading] = useState(false);
-  const [textOpacity, setTextOpacity] = useState(1);
-  const [textLift, setTextLift] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (reducedMotion || !visible) {
+    if (reducedMotion || !visible || fading) {
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       return;
@@ -23,7 +21,6 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    // Lock page scroll via overflow AND event cancellation while burn is active
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
@@ -53,7 +50,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
     const video = videoRef.current;
     if (video) {
       video.currentTime = 0;
-      video.playbackRate = 1.45;
+      video.playbackRate = 1.9;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
@@ -62,11 +59,11 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       }
     }
 
-    // Hard safety fallback so the overlay can never stay stuck
+    // Shorter hard safety fallback so the site can never feel stuck
     const safety = window.setTimeout(() => {
       setFading(true);
-      window.setTimeout(() => setVisible(false), 380);
-    }, 8500);
+      window.setTimeout(() => setVisible(false), 300);
+    }, 5200);
 
     return () => {
       window.clearTimeout(safety);
@@ -76,35 +73,14 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
     };
-  }, [reducedMotion, visible]);
+  }, [reducedMotion, visible, fading]);
 
   if (!visible) return null;
 
   const dismiss = () => {
-    setTextOpacity(0);
     setFading(true);
     window.scrollTo({ top: 0, behavior: "auto" });
-    window.setTimeout(() => setVisible(false), 320);
-  };
-
-  // Smoothly fade out the letterpress text well BEFORE the burn exposes the particle hero
-  const handleTimeUpdate = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const t = video.currentTime;
-    const fadeStart = 1.1;
-    const fadeEnd = 2.3;
-    if (t <= fadeStart) {
-      setTextOpacity(1);
-      setTextLift(0);
-    } else if (t >= fadeEnd) {
-      setTextOpacity(0);
-      setTextLift(-18);
-    } else {
-      const p = (t - fadeStart) / (fadeEnd - fadeStart);
-      setTextOpacity(1 - p);
-      setTextLift(-18 * p);
-    }
+    window.setTimeout(() => setVisible(false), 300);
   };
 
   return (
@@ -120,37 +96,11 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         muted
         playsInline
         preload="auto"
-        onTimeUpdate={handleTimeUpdate}
         onEnded={dismiss}
         onError={() => setVisible(false)}
         className="h-full w-full object-cover"
       />
 
-      {/* Letterpress typography etched on the cream cotton paper */}
-      {textOpacity > 0.01 && (
-        <div
-          className="pointer-events-none fixed inset-0 flex flex-col items-center justify-center px-6 text-center"
-          style={{
-            opacity: textOpacity,
-            transform: `translateY(${textLift}px)`,
-            transition: "opacity 220ms ease-out, transform 220ms ease-out",
-          }}
-        >
-          <span className="mb-3 font-serif text-sm italic tracking-[0.28em] text-[#8E6D3B] sm:text-base">
-            MP.
-          </span>
-          <span className="mb-5 h-px w-16 bg-[#8E6D3B]/60" />
-          <p className="font-serif text-[clamp(1.75rem,4.6vw,3.6rem)] font-semibold uppercase leading-[1.08] tracking-[0.14em] text-[#1A1612]/90">
-            S S MANIKANDA
-            <span className="block text-[#7A5B2B]">PRABU</span>
-          </p>
-          <span className="mt-5 font-mono text-[10px] uppercase tracking-[0.34em] text-[#4E4538]/80 sm:text-[11px]">
-            Software Developer &nbsp;·&nbsp; Portfolio Edition
-          </span>
-        </div>
-      )}
-
-      {/* Positioned top-right to avoid overlapping bottom-bar navigation links */}
       <button
         type="button"
         onClick={dismiss}
