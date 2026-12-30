@@ -165,13 +165,21 @@ export function SpiderCabinetStage({
 
       let moving = false;
       if (!reducedMotion) {
+        // Patrol autonomously around the web & hero whenever cursor is not actively inside
+        if (!s.inside && s.pouncing <= 0) {
+          const tx = rect.width * (0.64 + Math.sin(s.time * 0.42) * 0.24 + Math.sin(s.time * 0.19) * 0.12);
+          const ty = rect.height * (0.38 + Math.cos(s.time * 0.34) * 0.25 + Math.sin(s.time * 0.23) * 0.08);
+          s.mouseX = tx;
+          s.mouseY = ty;
+        }
+
         const dx = s.mouseX - s.spiderX;
         const dy = s.mouseY - s.spiderY;
         const dist = Math.hypot(dx, dy);
 
         if (dist > 4) {
           moving = true;
-          const speed = s.pouncing > 0 ? 0.16 : 0.045;
+          const speed = s.pouncing > 0 ? 0.16 : s.inside ? 0.05 : 0.026;
           s.spiderX += dx * speed;
           s.spiderY += dy * speed;
           s.angle = Math.atan2(dy, dx);
