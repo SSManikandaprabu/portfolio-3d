@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import { ArrowUpRight, Github, X } from "lucide-react";
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../../data/profile";
 import { ProjectVisual } from "./ProjectVisual";
+import { FlashlightOverlay } from "./FlashlightOverlay";
 
 function FlagshipProjectCard({
   project,
@@ -111,6 +112,22 @@ export function ProjectsSection({
 }) {
   const [activeCaseStudy, setActiveCaseStudy] =
     useState<FlagshipProject | null>(null);
+  const [flashlight, setFlashlight] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Auto-turn off Flashlight mode when leaving Selected Work
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !flashlight) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) setFlashlight(false);
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [flashlight]);
 
   useEffect(() => {
     if (!externalProjectId) return;
@@ -132,8 +149,13 @@ export function ProjectsSection({
   return (
     <section
       id="work"
+      ref={sectionRef}
       className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
+      <FlashlightOverlay
+        active={flashlight}
+        onClose={() => setFlashlight(false)}
+      />
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -145,10 +167,25 @@ export function ProjectsSection({
               <span className="italic text-[#C6A46A]">Works.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm font-light leading-relaxed text-[#92949A]">
-            Four production systems across campus-scale infrastructure,
-            real-time healthcare, client-side WebAssembly, and 3D commerce.
-          </p>
+          <div className="flex max-w-sm flex-col items-start gap-4 md:items-end md:text-right">
+            <p className="text-sm font-light leading-relaxed text-[#92949A]">
+              Four production systems across campus-scale infrastructure,
+              real-time healthcare, client-side WebAssembly, and 3D commerce.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFlashlight((v) => !v)}
+              aria-pressed={flashlight}
+              className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] tracking-[0.2em] transition-colors ${
+                flashlight
+                  ? "border-[#C6A46A] text-[#C6A46A]"
+                  : "border-white/15 text-[#92949A] hover:border-[#C6A46A]/60 hover:text-[#F3F0E9]"
+              }`}
+              title="Explore Selected Work in Flashlight mode (Esc to turn off)"
+            >
+              {flashlight ? "FLASHLIGHT: ON" : "FLASHLIGHT: OFF"}
+            </button>
+          </div>
         </div>
 
         <div>
