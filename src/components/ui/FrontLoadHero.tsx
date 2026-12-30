@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../../data/profile";
+import { ParticleNameCanvas } from "./ParticleNameCanvas";
 
 const footerLabel: CSSProperties = {
   fontSize: "10.5px",
@@ -124,7 +125,8 @@ export function FrontLoadHero({
         width: "100%",
         height: "100vh",
         overflow: "hidden",
-        backgroundColor: "#000",
+        background:
+          "radial-gradient(ellipse 75% 65% at 50% 48%, #1A0E24 0%, #0D0612 58%, #07030A 100%)",
       }}
     >
       {/* Floating glass icon dock */}
@@ -206,57 +208,17 @@ export function FrontLoadHero({
         </motion.nav>
       </div>
 
-      {/* Full-bleed background video */}
-      <video
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-        }}
-        src="./hero.mp4"
-        autoPlay={!reducedMotion}
-        muted
-        loop
-        playsInline
-      />
+      {/* GPU Three.js particle text */}
+      <ParticleNameCanvas reducedMotion={reducedMotion} />
 
-      {/* Atmospheric overlays */}
+      {/* Atmospheric vignette */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: "rgba(0,0,0,0.20)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(to bottom, rgba(0,0,0,0.26) 0%, transparent 22%, transparent 60%, rgba(0,0,0,0.45) 100%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(to right, rgba(0,0,0,0.15) 0%, transparent 18%, transparent 82%, rgba(0,0,0,0.15) 100%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: "-14%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "1000px",
-          height: "720px",
-          background:
-            "radial-gradient(ellipse at 50% 30%, rgba(14,116,144,0.06) 0%, transparent 68%)",
           pointerEvents: "none",
+          background:
+            "radial-gradient(ellipse 80% 70% at 50% 50%, transparent 45%, rgba(7,3,10,0.65) 100%)",
         }}
       />
 
@@ -318,42 +280,12 @@ export function FrontLoadHero({
           </span>
         </motion.div>
 
-        {/* Two-line Playfair Display serif headline */}
-        <motion.h1
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.24, ease: "easeOut" }}
-          style={{
-            margin: 0,
-            fontFamily: "'Playfair Display', Georgia, serif",
-            textTransform: "uppercase",
-            color: "#fff",
-            textShadow: "0 2px 40px rgba(0,0,0,0.4)",
-          }}
-        >
-          <span
-            style={{
-              display: "block",
-              fontWeight: 400,
-              fontSize: "clamp(3.3rem, 8.6vw, 6.4rem)",
-              lineHeight: 1,
-              letterSpacing: "0.02em",
-            }}
-          >
-            Crafted
-          </span>
-          <span
-            style={{
-              display: "block",
-              fontWeight: 700,
-              fontSize: "clamp(3rem, 8.2vw, 6.2rem)",
-              lineHeight: 0.98,
-              letterSpacing: "0.01em",
-            }}
-          >
-            In Code
-          </span>
-        </motion.h1>
+        {/* Accessible hidden real H1 while particles render the visual name */}
+        <h1 className="sr-only">S S MANIKANDA PRABU</h1>
+        <div
+          aria-hidden="true"
+          style={{ height: "clamp(150px, 28vh, 260px)", width: "100%" }}
+        />
 
         {/* Italic subtitle */}
         <motion.p
