@@ -216,6 +216,25 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#050608] to-transparent" />
 
+        {/* Poetic sign-off quote resting in the dark sky above the stagecoach */}
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-3 z-10 flex flex-col items-center px-6 text-center transition-all duration-500 sm:top-5 ${
+            boosted ? "scale-[1.03] opacity-100" : "opacity-85"
+          }`}
+        >
+          <p
+            className={`font-serif text-lg italic tracking-[0.02em] transition-colors duration-500 sm:text-2xl ${
+              boosted ? "text-[#F4D28E]" : "text-[#F3F0E9]/90"
+            }`}
+            style={{ textShadow: "0 2px 24px rgba(0,0,0,0.85)" }}
+          >
+            “Onward — to the next thing worth building.”
+          </p>
+          <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-[#C6A46A]/80">
+            S S Manikanda Prabu
+          </span>
+        </div>
+
         <div
           className={`pointer-events-none absolute bottom-3 right-6 font-mono text-[10px] uppercase tracking-[0.24em] transition-opacity duration-500 ${
             boosted
