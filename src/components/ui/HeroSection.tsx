@@ -123,6 +123,7 @@ export function HeroSection({
           <SpiderCabinetStage
             reducedMotion={reducedMotion}
             onSelectProject={onSelectProject}
+            stageRef={sectionRef}
           />
         </motion.div>
       </div>

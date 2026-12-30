@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 
 interface SilkThread {
@@ -45,13 +46,22 @@ const COLLECTIBLES = [
 export function SpiderCabinetStage({
   reducedMotion,
   onSelectProject,
+  stageRef,
 }: {
   reducedMotion: boolean;
   onSelectProject?: (projectId: string) => void;
+  stageRef?: RefObject<HTMLElement>;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [silkCount, setSilkCount] = useState(0);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (stageRef?.current) {
+      setPortalTarget(stageRef.current);
+    }
+  }, [stageRef]);
 
   const stateRef = useRef({
     mouseX: 240,
@@ -72,7 +82,7 @@ export function SpiderCabinetStage({
   });
 
   useEffect(() => {
-    const container = containerRef.current;
+    const container = stageRef?.current ?? containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
@@ -95,13 +105,50 @@ export function SpiderCabinetStage({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       if (!stateRef.current.inside) {
-        stateRef.current.mouseX = rect.width * 0.72;
-        stateRef.current.mouseY = rect.height * 0.28;
+        stateRef.current.mouseX = rect.width * 0.68;
+        stateRef.current.mouseY = rect.height * 0.36;
+        stateRef.current.spiderX = rect.width * 0.68;
+        stateRef.current.spiderY = rect.height * 0.12;
+        stateRef.current.lastAnchorX = rect.width * 0.68;
+        stateRef.current.lastAnchorY = rect.height * 0.12;
       }
+    };
+
+    const onStageMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const s = stateRef.current;
+      const dx = x - s.prevMouseX;
+      const dy = y - s.prevMouseY;
+      if (Math.hypot(dx, dy) > 1.5) {
+        s.flyAngle = Math.atan2(dy, dx);
+        s.prevMouseX = x;
+        s.prevMouseY = y;
+      }
+      s.inside = true;
+      s.mouseX = x;
+      s.mouseY = y;
+    };
+
+    const onStageLeave = () => {
+      stateRef.current.inside = false;
+    };
+
+    const onStageClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("a, button")) return;
+      const rect = container.getBoundingClientRect();
+      stateRef.current.mouseX = e.clientX - rect.left;
+      stateRef.current.mouseY = e.clientY - rect.top;
+      stateRef.current.pouncing = 1;
     };
 
     resize();
     window.addEventListener("resize", resize);
+    container.addEventListener("pointermove", onStageMove, { passive: true });
+    container.addEventListener("pointerleave", onStageLeave);
+    container.addEventListener("click", onStageClick);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Delete" || e.key === "Backspace") {
@@ -239,47 +286,17 @@ export function SpiderCabinetStage({
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
+      container.removeEventListener("pointermove", onStageMove);
+      container.removeEventListener("pointerleave", onStageLeave);
+      container.removeEventListener("click", onStageClick);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [reducedMotion]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const s = stateRef.current;
-    const dx = x - s.prevMouseX;
-    const dy = y - s.prevMouseY;
-    if (Math.hypot(dx, dy) > 1.5) {
-      s.flyAngle = Math.atan2(dy, dx);
-      s.prevMouseX = x;
-      s.prevMouseY = y;
-    }
-    s.inside = true;
-    s.mouseX = x;
-    s.mouseY = y;
-  };
-
-  const handlePointerLeave = () => {
-    stateRef.current.inside = false;
-  };
-
-  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    stateRef.current.mouseX = e.clientX - rect.left;
-    stateRef.current.mouseY = e.clientY - rect.top;
-    stateRef.current.pouncing = 1;
-  };
+  }, [reducedMotion, stageRef, portalTarget]);
 
   return (
     <div
       ref={containerRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      onClick={handleClick}
-      className="relative flex h-full w-full cursor-none select-none items-center justify-center overflow-hidden"
+      className="relative flex h-full w-full select-none items-center justify-center overflow-hidden"
     >
       {/* Soft radial spotlight blending seamlessly into #08090B */}
       <div
@@ -336,10 +353,20 @@ export function SpiderCabinetStage({
         </motion.button>
       ))}
 
-      <canvas
-        ref={canvasRef}
-        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-      />
+      {portalTarget ? (
+        createPortal(
+          <canvas
+            ref={canvasRef}
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+          />,
+          portalTarget
+        )
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+        />
+      )}
 
       <div className="absolute bottom-3 left-4 right-4 z-30 flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-[#92949A]">
         <span>MOVE TO GUIDE · CLICK TO POUNCE</span>
