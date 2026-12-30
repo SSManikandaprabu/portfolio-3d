@@ -285,23 +285,10 @@ export function FrontLoadHero({
             alignItems: "center",
             gap: "10px",
             marginBottom: "26px",
+            paddingTop: "42px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 2 L20 9 L12 22 L4 9 Z"
-                stroke="#fff"
-                strokeWidth="1.3"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M4 9 H20 M12 2 V22 M8 9 L12 22 L16 9"
-                stroke="#fff"
-                strokeWidth="0.7"
-                opacity="0.55"
-              />
-            </svg>
+          <div style={{ display: "flex", alignItems: "center" }}>
             <span
               style={{
                 fontSize: "15px",
@@ -389,19 +376,17 @@ export function FrontLoadHero({
           3D digital experiences.
         </motion.p>
 
-        {/* True-ellipse oval CTA */}
+        {/* Minimal borderless CTA */}
         <motion.a
           href="#hero"
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.58, ease: "easeOut" }}
-          whileHover={{ backgroundColor: "rgba(255,255,255,0.12)" }}
+          whileHover={{ color: "#C6A46A", letterSpacing: "0.28em" }}
           whileTap={{ scale: 0.97 }}
           style={{
             marginTop: "38px",
-            padding: "20px 58px",
-            borderRadius: "50%",
-            border: "1px solid rgba(255,255,255,0.6)",
+            padding: "12px 24px",
             color: "#fff",
             textDecoration: "none",
             fontSize: "12px",
@@ -409,7 +394,7 @@ export function FrontLoadHero({
             letterSpacing: "0.22em",
             textTransform: "uppercase",
             fontFamily: "'Inter', sans-serif",
-            backgroundColor: "rgba(255,255,255,0)",
+            textShadow: "0 1px 18px rgba(0,0,0,0.45)",
           }}
         >
           Enter Portfolio
