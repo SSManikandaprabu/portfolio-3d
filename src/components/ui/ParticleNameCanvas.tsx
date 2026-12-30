@@ -117,7 +117,11 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     const cLavender = new THREE.Color("#CFC0FF");
     const tmpColor = new THREE.Color();
 
-    const worldW = isMobile ? 10.6 : 14.8;
+    // Size particle text dynamically to fit 100% inside the real viewport frustum on ANY screen width
+    const vFovRad = (camera.fov * Math.PI) / 180;
+    const visibleH = 2 * Math.tan(vFovRad / 2) * camera.position.z;
+    const visibleW = visibleH * camera.aspect;
+    const worldW = isMobile ? visibleW * 0.90 : Math.min(15.2, visibleW * 0.78);
     const worldH = worldW * (ch / cw);
 
     for (let i = 0; i < count; i++) {

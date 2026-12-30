@@ -252,7 +252,7 @@ export function FrontLoadHero({
         <h1 className="sr-only">S S MANIKANDA PRABU</h1>
         <div
           aria-hidden="true"
-          style={{ height: "clamp(250px, 38vh, 350px)", width: "100%" }}
+          style={{ height: "clamp(165px, 28vh, 340px)", width: "100%" }}
         />
 
         {/* Subtle luxury role pill */}

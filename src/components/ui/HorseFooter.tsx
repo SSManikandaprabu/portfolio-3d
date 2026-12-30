@@ -236,12 +236,12 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
         </div>
 
         <div
-          className={`pointer-events-none absolute bottom-3 right-6 font-mono text-[10px] uppercase tracking-[0.24em] transition-opacity duration-500 ${
+          className={`pointer-events-none absolute bottom-3 right-6 hidden rounded-full bg-[#050608]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] backdrop-blur-sm transition-opacity duration-500 sm:block ${
             boosted
               ? "text-[#C6A46A] opacity-100"
               : interacted
-              ? "text-[#92949A]/60 opacity-40"
-              : "text-[#92949A]/85 opacity-100"
+              ? "text-[#92949A]/80 opacity-60"
+              : "text-[#F3F0E9]/85 opacity-100"
           }`}
         >
           {boosted ? "GALLOP BOOST" : "MOVE · CLICK TO GALLOP"}

@@ -45,9 +45,9 @@ function FlagshipProjectCard({
         <motion.div
           className={`lg:col-span-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}
         >
-          <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.28em] text-[#92949A]">
+          <div className="flex items-start justify-between gap-4 font-mono text-[10px] tracking-[0.24em] text-[#92949A] sm:items-center sm:tracking-[0.28em]">
             <span className="text-[#C6A46A]">{project.subtitle.toUpperCase()}</span>
-            <span>{project.year}</span>
+            <span className="shrink-0 whitespace-nowrap">{project.year}</span>
           </div>
 
           <h3 className="mt-5 font-serif text-5xl font-normal tracking-[-0.02em] text-[#F3F0E9] sm:text-6xl">

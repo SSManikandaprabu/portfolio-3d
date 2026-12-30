@@ -318,7 +318,7 @@ export function SpiderCabinetStage({
             loading="eager"
             className="h-24 w-24 object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-110 sm:h-28 sm:w-28"
           />
-          <span className="-mt-1 font-mono text-[8px] tracking-[0.22em] text-[#92949A] transition-colors group-hover:text-[#C6A46A]">
+          <span className="-mt-1 font-mono text-[10px] tracking-[0.2em] text-[#92949A] transition-colors group-hover:text-[#C6A46A] sm:text-[9px] sm:tracking-[0.22em]">
             {item.label}
           </span>
         </motion.button>

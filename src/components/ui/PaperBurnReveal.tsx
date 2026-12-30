@@ -129,7 +129,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       <button
         type="button"
         onClick={dismiss}
-        className="pointer-events-auto fixed right-6 top-6 z-[121] rounded-full border border-[#1A1612]/25 bg-[#08090B]/75 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9] backdrop-blur-md transition hover:border-[#C6A46A] hover:text-[#C6A46A]"
+        className="pointer-events-auto fixed bottom-6 left-1/2 z-[121] -translate-x-1/2 rounded-full border border-[#1A1612]/25 bg-[#08090B]/80 px-5 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9] backdrop-blur-md transition hover:border-[#C6A46A] hover:text-[#C6A46A] sm:bottom-auto sm:left-auto sm:right-6 sm:top-6 sm:translate-x-0 sm:px-4 sm:py-1.5"
       >
         Skip
       </button>
