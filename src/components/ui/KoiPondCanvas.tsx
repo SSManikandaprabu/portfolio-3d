@@ -184,38 +184,20 @@ export function KoiPondCanvas({
     ];
 
     const ripples: Ripple[] = [];
-    let pointerX = width * 0.5;
-    let pointerY = height * 0.5;
-    let pointerActive = false;
-    let dartTarget: { x: number; y: number; until: number } | null = null;
     let time = 0;
 
     const addRipple = (x: number, y: number, maxR = 135) => {
       ripples.push({ x, y, r: 8, maxR, alpha: 0.46 });
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = section.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerY = e.clientY - rect.top;
-      pointerActive = true;
-    };
-
-    const onPointerLeave = () => {
-      pointerActive = false;
-    };
-
     const onClick = (e: MouseEvent) => {
       const rect = section.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      addRipple(x, y, 170);
-      window.setTimeout(() => addRipple(x, y, 128), 150);
-      dartTarget = { x, y, until: performance.now() + 2600 };
+      addRipple(x, y, 160);
+      window.setTimeout(() => addRipple(x, y, 120), 150);
     };
 
-    section.addEventListener("pointermove", onPointerMove, { passive: true });
-    section.addEventListener("pointerleave", onPointerLeave);
     section.addEventListener("click", onClick);
 
     let rafId = 0;
@@ -227,7 +209,6 @@ export function KoiPondCanvas({
       }
       rafId = window.requestAnimationFrame(tick);
       time += 0.016;
-      const now = performance.now();
       ctx.clearRect(0, 0, width, height);
 
       // Subtle concentric golden water ripples
@@ -249,41 +230,18 @@ export function KoiPondCanvas({
       }
 
       fishes.forEach((koi, idx) => {
-        let tx: number;
-        let ty: number;
-        let desiredSpeed = koi.baseSpeed;
+        // Serene autonomous figure-8 swim paths — never spins toward cursor or touch
+        const tx = width * (0.5 + Math.sin(time * (0.18 + idx * 0.04) + koi.freqOffset) * 0.38);
+        const ty = height * (0.5 + Math.sin(time * (0.12 + idx * 0.03) + koi.freqOffset * 0.85) * 0.34);
 
-        if (dartTarget && now < dartTarget.until) {
-          tx = dartTarget.x + koi.offsetX * 0.45;
-          ty = dartTarget.y + koi.offsetY * 0.45;
-          desiredSpeed = koi.baseSpeed * 2.1;
-        } else if (pointerActive) {
-          tx = pointerX + koi.offsetX;
-          ty = pointerY + koi.offsetY;
-          const d = Math.hypot(tx - koi.x, ty - koi.y);
-          desiredSpeed = d > 190 ? koi.baseSpeed * 1.55 : koi.baseSpeed;
-        } else {
-          tx = width * (0.5 + Math.sin(time * (0.20 + idx * 0.05) + koi.freqOffset) * 0.36);
-          ty = height * (0.5 + Math.sin(time * (0.14 + idx * 0.04) + koi.freqOffset * 0.8) * 0.34);
-        }
+        const desiredAng = Math.atan2(ty - koi.y, tx - koi.x);
+        let diff = desiredAng - koi.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        koi.angle += Math.max(-0.025, Math.min(0.025, diff * 0.025));
 
-        const dxT = tx - koi.x;
-        const dyT = ty - koi.y;
-        const distT = Math.hypot(dxT, dyT);
-
-        // Only turn toward target when far enough away — prevents spinning in place under cursor/finger
-        if (distT > 95) {
-          const desiredAng = Math.atan2(dyT, dxT);
-          let diff = desiredAng - koi.angle;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          koi.angle += Math.max(-0.06, Math.min(0.06, diff * 0.035));
-        }
-
-        koi.speed += (desiredSpeed - koi.speed) * 0.05;
-
-        koi.x += Math.cos(koi.angle) * koi.speed;
-        koi.y += Math.sin(koi.angle) * koi.speed;
+        koi.x += Math.cos(koi.angle) * koi.baseSpeed;
+        koi.y += Math.sin(koi.angle) * koi.baseSpeed;
 
         if (Math.random() < 0.008) {
           addRipple(koi.x + Math.cos(koi.angle) * (koi.drawHeight * 0.38), koi.y + Math.sin(koi.angle) * (koi.drawHeight * 0.38), 52);
@@ -308,8 +266,6 @@ export function KoiPondCanvas({
       io.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
-      section.removeEventListener("pointermove", onPointerMove);
-      section.removeEventListener("pointerleave", onPointerLeave);
       section.removeEventListener("click", onClick);
     };
   }, [reducedMotion, sectionRef]);
