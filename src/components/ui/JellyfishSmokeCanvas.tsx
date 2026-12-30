@@ -85,7 +85,7 @@ export function JellyfishSmokeCanvas({
     img.onload = () => {
       ready = true;
     };
-    img.src = "./sprites/jellyfish-gold.png";
+    img.src = "./sprites/jellyfish-moon.png";
 
     let width = section.clientWidth || window.innerWidth;
     let height = section.clientHeight || 800;
