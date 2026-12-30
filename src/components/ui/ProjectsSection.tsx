@@ -4,6 +4,7 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../../data/profile";
 import { ProjectVisual } from "./ProjectVisual";
 import { FlashlightOverlay } from "./FlashlightOverlay";
+import { ButterflyCanvas } from "./ButterflyCanvas";
 
 function FlagshipProjectCard({
   project,
@@ -152,11 +153,15 @@ export function ProjectsSection({
       ref={sectionRef}
       className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
+      <ButterflyCanvas
+        reducedMotion={reducedMotion}
+        sectionRef={sectionRef}
+      />
       <FlashlightOverlay
         active={flashlight}
         onClose={() => setFlashlight(false)}
       />
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="font-mono text-[11px] tracking-[0.28em] text-[#C6A46A]">
