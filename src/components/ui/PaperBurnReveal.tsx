@@ -10,47 +10,18 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    // Always guarantee normal scrolling is never trapped
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+
     if (reducedMotion || !visible || fading) {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
       return;
     }
-
-    // Ensure the burn always reveals the top hero cleanly
-    if (window.scrollY > 0) {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    const blockScroll = (e: Event) => {
-      e.preventDefault();
-    };
-    const blockKeys = (e: KeyboardEvent) => {
-      if (
-        e.key === "ArrowDown" ||
-        e.key === "ArrowUp" ||
-        e.key === "PageDown" ||
-        e.key === "PageUp" ||
-        e.key === " " ||
-        e.key === "Home" ||
-        e.key === "End"
-      ) {
-        e.preventDefault();
-      }
-    };
-
-    window.addEventListener("wheel", blockScroll, { passive: false });
-    window.addEventListener("touchmove", blockScroll, { passive: false });
-    window.addEventListener("keydown", blockKeys, { passive: false });
 
     const video = videoRef.current;
     if (video) {
       video.currentTime = 0;
-      video.playbackRate = 1.9;
+      video.playbackRate = 2.0;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
@@ -59,19 +30,16 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       }
     }
 
-    // Shorter hard safety fallback so the site can never feel stuck
+    // Hard safety fallback so the overlay clears smoothly within 4.5s
     const safety = window.setTimeout(() => {
       setFading(true);
-      window.setTimeout(() => setVisible(false), 300);
-    }, 5200);
+      window.setTimeout(() => setVisible(false), 260);
+    }, 4500);
 
     return () => {
       window.clearTimeout(safety);
-      window.removeEventListener("wheel", blockScroll);
-      window.removeEventListener("touchmove", blockScroll);
-      window.removeEventListener("keydown", blockKeys);
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [reducedMotion, visible, fading]);
 
@@ -86,8 +54,8 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[120] overflow-hidden transition-opacity duration-300 ${
-        fading ? "opacity-0 pointer-events-none" : "opacity-100"
+      className={`pointer-events-none fixed inset-0 z-[120] overflow-hidden transition-opacity duration-300 ${
+        fading ? "opacity-0" : "opacity-100"
       }`}
     >
       <video
