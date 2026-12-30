@@ -186,91 +186,21 @@ export function SpiderCabinetStage({
         s.spiderY = rect.height * 0.32;
       }
 
-      // 1. Exquisite dew-kissed Orb-Weaver Spider Web anchored across top-right
-      const hubX = rect.width * 0.80;
-      const hubY = rect.height * 0.16;
-      const maxR = Math.min(rect.width, rect.height) * 0.62;
-      const spokes = 16;
-      const rings = 9;
-      const breeze = reducedMotion ? 0 : Math.sin(s.time * 0.9) * 3.5;
+      // Anchor hub matches public/sprites/spider-web.png (72%, 36%)
+      const hubX = rect.width * 0.72;
+      const hubY = rect.height * 0.36;
 
-      // Subtle interactive ripple when spider/cursor passes close to hub
-      const cursorHubDist = Math.hypot(s.mouseX - hubX, s.mouseY - hubY);
-      const vibration = reducedMotion ? 0 : Math.max(0, 1 - cursorHubDist / (maxR * 1.1)) * Math.sin(s.time * 9) * 2.2;
-
-      const spokeEnd = (i: number, radius: number) => {
-        const a = (i / spokes) * Math.PI * 2 + 0.12;
-        const wobble = Math.sin(s.time * 1.15 + i * 0.8) * (radius / maxR) * (breeze + vibration);
-        return {
-          x: hubX + Math.cos(a) * (radius + wobble),
-          y: hubY + Math.sin(a) * (radius * 0.92 + wobble),
-          a,
-        };
-      };
-
-      // Radial anchor spokes
-      for (let i = 0; i < spokes; i++) {
-        const end = spokeEnd(i, maxR);
-        const grad = ctx.createLinearGradient(hubX, hubY, end.x, end.y);
-        grad.addColorStop(0, "rgba(218, 188, 128, 0.30)");
-        grad.addColorStop(0.45, "rgba(243, 240, 233, 0.16)");
-        grad.addColorStop(1, "rgba(243, 240, 233, 0.0)");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(hubX, hubY);
-        ctx.lineTo(end.x, end.y);
-        ctx.stroke();
-      }
-
-      // Concentric catenary-sagging capture spiral rings + glistening dew drops
-      for (let r = 1; r <= rings; r++) {
-        const frac = Math.pow(r / rings, 1.12);
-        const rad = maxR * frac;
-        const ringAlpha = Math.max(0.05, 0.24 - frac * 0.15);
-
-        ctx.strokeStyle = `rgba(243, 240, 233, ${ringAlpha.toFixed(3)})`;
-        ctx.lineWidth = 0.55;
-        ctx.beginPath();
-        for (let i = 0; i < spokes; i++) {
-          const p1 = spokeEnd(i, rad);
-          const p2 = spokeEnd((i + 1) % spokes, rad);
-          const mx = (p1.x + p2.x) * 0.5;
-          const my = (p1.y + p2.y) * 0.5;
-          // Pull midpoint gently inward toward hub for authentic catenary orb-web curve
-          const cx = mx + (hubX - mx) * 0.085;
-          const cy = my + (hubY - my) * 0.085 + 2.2 * frac;
-          if (i === 0) ctx.moveTo(p1.x, p1.y);
-          ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
-
-          // Shimmering dew drop on select intersections
-          if ((i + r) % 3 === 0 && frac > 0.2 && frac < 0.88) {
-            const nearCursor = Math.hypot(p1.x - s.mouseX, p1.y - s.mouseY) < 150;
-            const glint = nearCursor ? 0.85 : 0.34 + 0.14 * Math.sin(s.time * 2.4 + i + r);
-            ctx.save();
-            ctx.fillStyle = nearCursor
-              ? `rgba(246, 214, 146, ${glint.toFixed(3)})`
-              : `rgba(243, 240, 233, ${glint.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(p1.x, p1.y, nearCursor ? 1.85 : 1.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-        ctx.stroke();
-      }
-
-      // 2. Single graceful silk dragline from web hub to spider's spinneret
+      // Single graceful silk dragline from the photorealistic web hub to spider's spinneret
       const dragGrad = ctx.createLinearGradient(hubX, hubY, s.spiderX, s.spiderY);
-      dragGrad.addColorStop(0, "rgba(218, 188, 128, 0.28)");
-      dragGrad.addColorStop(1, "rgba(243, 240, 233, 0.20)");
+      dragGrad.addColorStop(0, "rgba(218, 188, 128, 0.36)");
+      dragGrad.addColorStop(1, "rgba(243, 240, 233, 0.24)");
       ctx.strokeStyle = dragGrad;
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = 0.85;
       ctx.beginPath();
       ctx.moveTo(hubX, hubY);
       ctx.quadraticCurveTo(
         (hubX + s.spiderX) * 0.5,
-        (hubY + s.spiderY) * 0.5 + 22,
+        (hubY + s.spiderY) * 0.5 + 18,
         s.spiderX,
         s.spiderY
       );

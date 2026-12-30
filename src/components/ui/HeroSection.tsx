@@ -30,6 +30,15 @@ export function HeroSection({
       ref={sectionRef}
       className="relative flex min-h-screen items-center overflow-hidden bg-[#08090B] pt-24 pb-16"
     >
+      {/* Photorealistic dew-kissed orb-weaver web blended seamlessly onto #08090B */}
+      <img
+        src="./sprites/spider-web.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover opacity-50"
+        style={{ mixBlendMode: "screen" }}
+      />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
