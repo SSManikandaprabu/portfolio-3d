@@ -22,6 +22,11 @@ export function App() {
   };
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history && !window.location.hash) {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mqMotion.matches);
 
