@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PROFILE } from "./data/profile";
 import { PaperBurnReveal } from "./components/ui/PaperBurnReveal";
+import { FlashlightOverlay } from "./components/ui/FlashlightOverlay";
 import { Navbar } from "./components/ui/Navbar";
 import { FrontLoadHero } from "./components/ui/FrontLoadHero";
 import { HeroSection } from "./components/ui/HeroSection";
@@ -13,6 +14,7 @@ import { ContactSection } from "./components/ui/ContactSection";
 export function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [lowPower, setLowPower] = useState(false);
+  const [flashlight, setFlashlight] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
   const handleSelectHeroProject = (projectId: string) => {
@@ -36,9 +38,15 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#08090B] text-[#F3F0E9]">
       <PaperBurnReveal reducedMotion={reducedMotion} />
+      <FlashlightOverlay
+        active={flashlight}
+        onClose={() => setFlashlight(false)}
+      />
       <Navbar
         lowPower={lowPower}
         onToggleLowPower={() => setLowPower((v) => !v)}
+        flashlight={flashlight}
+        onToggleFlashlight={() => setFlashlight((v) => !v)}
       />
 
       <main>

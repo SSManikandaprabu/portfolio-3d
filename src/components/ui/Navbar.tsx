@@ -13,9 +13,13 @@ const NAV_ITEMS = [
 export function Navbar({
   lowPower,
   onToggleLowPower,
+  flashlight,
+  onToggleFlashlight,
 }: {
   lowPower: boolean;
   onToggleLowPower: () => void;
+  flashlight: boolean;
+  onToggleFlashlight: () => void;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,6 +72,20 @@ export function Navbar({
         <div className="flex items-center gap-4">
           <button
             type="button"
+            onClick={onToggleFlashlight}
+            aria-pressed={flashlight}
+            className={`hidden rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.18em] transition-colors sm:inline-flex ${
+              flashlight
+                ? "border-[#C6A46A] text-[#C6A46A]"
+                : "border-white/12 text-[#92949A] hover:border-[#C6A46A]/60 hover:text-[#F3F0E9]"
+            }`}
+            title="Toggle Flashlight mode (Esc to turn off)"
+          >
+            {flashlight ? "FLASHLIGHT: ON" : "FLASHLIGHT: OFF"}
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleLowPower}
             className="hidden rounded-full border border-white/12 px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-[#92949A] transition-colors hover:border-[#C6A46A]/60 hover:text-[#F3F0E9] sm:inline-flex"
             title="Toggle 3D WebGL scene"
@@ -115,6 +133,21 @@ export function Navbar({
                   {item.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleFlashlight();
+                  setMobileOpen(false);
+                }}
+                aria-pressed={flashlight}
+                className={`mt-2 w-fit rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.2em] transition-colors ${
+                  flashlight
+                    ? "border-[#C6A46A] text-[#C6A46A]"
+                    : "border-white/12 text-[#92949A]"
+                }`}
+              >
+                {flashlight ? "FLASHLIGHT: ON" : "FLASHLIGHT: OFF"}
+              </button>
             </div>
           </motion.div>
         )}
