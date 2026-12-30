@@ -25,19 +25,13 @@ function drawPulsingJelly(
   const ih = img.naturalHeight;
   if (!iw || !ih) return;
 
-  // Real asymmetric jellyfish swim cycle: fast squeeze (jet thrust) -> slow wide expansion (coast)
-  const raw = (time * j.pulseSpeed + j.phase) % (Math.PI * 2);
-  const norm = raw / (Math.PI * 2); // 0..1
-  // 0..0.28 = brisk bell squeeze; 0.28..1.0 = slow graceful relaxation
-  const contract =
-    norm < 0.28
-      ? Math.sin((norm / 0.28) * Math.PI * 0.5)
-      : Math.cos(((norm - 0.28) / 0.72) * Math.PI * 0.5);
-
-  const bellScaleX = 1.0 - contract * 0.20;
-  const bellScaleY = 1.0 + contract * 0.14;
-  const dh = j.drawHeight * bellScaleY;
-  const dw = dh * (iw / ih) * bellScaleX;
+  // Dreamy slow-motion deep-ocean breathing wave (smooth, zero kinks)
+  const wv = time * j.pulseSpeed + j.phase;
+  const s1 = Math.sin(wv);
+  // Subtle rounded bell contraction (0..1)
+  const contract = Math.pow((s1 + 1) * 0.5, 1.8);
+  const dh = j.drawHeight;
+  const baseW = dh * (iw / ih);
 
   const shSlice = ih / SLICES;
   const dhSlice = dh / SLICES;
@@ -48,17 +42,27 @@ function drawPulsingJelly(
   ctx.scale(j.flip, 1);
   ctx.globalAlpha = j.opacity;
 
-  // Bell squeezes cleanly; oral arms & gossamer tentacles lag & billow behind each thrust
+  // Per-slice bell-vs-tentacle deformation so the dome breathes while tentacles flow independently
   for (let i = 0; i < SLICES; i++) {
     const t = i / (SLICES - 1);
-    const waveWeight = Math.max(0, (t - 0.26) / 0.74);
-    const lag = Math.sin(time * j.pulseSpeed * 1.15 - t * 5.6 + j.phase);
-    const sway = lag * Math.pow(waveWeight, 1.35) * (j.drawHeight * 0.085);
-    // Squeeze bell rim tightly during contraction, flare tentacles wide during relaxation
-    const sliceWidth =
-      t < 0.36
-        ? 1.0 - contract * 0.14 * (t / 0.36)
-        : 1.0 + (1 - contract) * 0.16 * waveWeight;
+    let sliceW = baseW;
+    let sliceY = -dh / 2 + i * dhSlice;
+    let sway = 0;
+
+    if (t < 0.44) {
+      // Dome bell: top stays calm, rim gently squeezes inward then opens wide
+      const rimWeight = Math.sin((t / 0.44) * Math.PI * 0.85);
+      sliceW = baseW * (1.0 - contract * 0.14 * rimWeight);
+      sliceY += contract * (t - 0.12) * 8.5;
+    } else {
+      // Oral arms & hair-thin tentacles: lag smoothly behind the bell breath like silk underwater
+      const tailT = (t - 0.44) / 0.56;
+      const lagWave = Math.sin(wv - tailT * 3.8);
+      sway = lagWave * Math.pow(tailT, 1.25) * (j.drawHeight * 0.095);
+      // Slight gentle flare as the bell opens
+      const delayedOpen = Math.sin(wv - tailT * 1.4);
+      sliceW = baseW * (1.0 + delayedOpen * 0.055 * tailT);
+    }
 
     ctx.drawImage(
       img,
@@ -66,10 +70,10 @@ function drawPulsingJelly(
       i * shSlice,
       iw,
       shSlice + 0.6,
-      (-dw * sliceWidth) / 2 + sway,
-      -dh / 2 + i * dhSlice,
-      dw * sliceWidth,
-      dhSlice + 0.8
+      -sliceW / 2 + sway,
+      sliceY,
+      sliceW,
+      dhSlice + 1.0
     );
   }
 
@@ -117,27 +121,27 @@ export function JellyfishSmokeCanvas({
 
     const jellies: SpriteJelly[] = [
       {
-        x: width * 0.19,
-        y: height * 0.56,
+        x: width * 0.18,
+        y: height * 0.54,
         vx: 0,
-        vy: -0.32,
+        vy: -0.22,
         drawHeight: 205,
         phase: 0,
-        pulseSpeed: 1.45,
+        pulseSpeed: 0.78,
         opacity: 0.62,
-        angle: 0,
+        angle: -0.06,
         flip: 1,
       },
       {
         x: width * 0.83,
-        y: height * 0.34,
+        y: height * 0.36,
         vx: 0,
-        vy: -0.24,
+        vy: -0.17,
         drawHeight: 148,
-        phase: 2.3,
-        pulseSpeed: 1.25,
+        phase: 2.6,
+        pulseSpeed: 0.66,
         opacity: 0.48,
-        angle: 0,
+        angle: 0.06,
         flip: -1,
       },
     ];
@@ -175,43 +179,40 @@ export function JellyfishSmokeCanvas({
       if (!ready) return;
 
       jellies.forEach((j, idx) => {
-        // Real asymmetric jellyfish propulsion: quick upward jet pulse -> long graceful coast
-        const raw = (time * j.pulseSpeed + j.phase) % (Math.PI * 2);
-        const norm = raw / (Math.PI * 2);
-        const isThrust = norm < 0.28;
-        const thrustStrength = isThrust ? Math.sin((norm / 0.28) * Math.PI) : 0;
+        // Hypnotic slow-motion underwater ballast: soft surge on squeeze, graceful float on relax
+        const wv = time * j.pulseSpeed + j.phase;
+        const surge = Math.pow(Math.max(0, Math.sin(wv)), 2.2);
 
-        // Sharp upward surge during contraction, near-weightless hover/glide during relaxation
-        j.vy += thrustStrength * -0.145;
-        j.vy -= 0.008; // gentle buoyancy
-        j.vy *= isThrust ? 0.965 : 0.94;
+        const targetVy = -0.16 - surge * 0.38;
+        j.vy += (targetVy - j.vy) * 0.03;
 
-        // Subtle lazy sideways arc matching natural ocean current
-        j.vx += (Math.sin(time * 0.34 + j.phase) * 0.22 - j.vx) * 0.025;
+        const currentVx = Math.sin(time * 0.22 + j.phase) * 0.18;
+        j.vx += (currentVx - j.vx) * 0.02;
 
         if (pointerActive) {
           const dx = j.x - pointerX;
           const dy = j.y - pointerY;
           const d = Math.hypot(dx, dy);
-          if (d < 190 && d > 1) {
-            const push = (1 - d / 190) * 0.16;
+          if (d < 180 && d > 1) {
+            const push = (1 - d / 180) * 0.09;
             j.vx += (dx / d) * push;
-            j.vy += (dy / d) * push * 0.55;
+            j.vy += (dy / d) * push * 0.35;
           }
         }
 
         j.x += j.vx;
         j.y += j.vy;
-        const tilt = Math.sin(time * 0.42 + j.phase) * 0.12;
-        j.angle = Math.max(-0.28, Math.min(0.28, j.vx * 0.26 + tilt));
+        // Soft natural ocean-current lean
+        const targetAngle = j.vx * 0.38 + Math.sin(time * 0.3 + j.phase) * 0.08;
+        j.angle += (targetAngle - j.angle) * 0.03;
 
         // Wrap smoothly from top back to bottom
         if (j.y < -j.drawHeight * 0.72) {
           j.y = height + j.drawHeight * 0.6;
           j.x =
             idx === 0
-              ? width * (0.14 + Math.random() * 0.14)
-              : width * (0.74 + Math.random() * 0.14);
+              ? width * (0.14 + Math.random() * 0.12)
+              : width * (0.76 + Math.random() * 0.12);
         }
         if (j.x < -120) j.x = width + 90;
         if (j.x > width + 120) j.x = -90;
