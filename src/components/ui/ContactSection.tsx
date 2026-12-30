@@ -1,15 +1,13 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { PROFILE } from "../../data/profile";
-import { JellyfishCanvas } from "./JellyfishCanvas";
 
 export function ContactSection({
-  reducedMotion,
+  reducedMotion: _reducedMotion,
 }: {
   reducedMotion: boolean;
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
   const [senderName, setSenderName] = useState("");
@@ -40,11 +38,9 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/12 bg-gradient-to-b from-[#08090B] to-[#050608] py-28 sm:py-36"
+      className="relative border-t border-white/12 bg-gradient-to-b from-[#08090B] to-[#050608] py-28 sm:py-36"
     >
-      <JellyfishCanvas reducedMotion={reducedMotion} sectionRef={sectionRef} />
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="flex items-center gap-4">
           <span className="font-mono text-[11px] tracking-[0.26em] text-[#C6A46A]">
             06 / CONTACT
