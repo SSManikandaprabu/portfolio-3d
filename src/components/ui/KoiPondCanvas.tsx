@@ -267,12 +267,19 @@ export function KoiPondCanvas({
           ty = height * (0.5 + Math.sin(time * (0.14 + idx * 0.04) + koi.freqOffset * 0.8) * 0.34);
         }
 
-        const desiredAng = Math.atan2(ty - koi.y, tx - koi.x);
-        let diff = desiredAng - koi.angle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
+        const dxT = tx - koi.x;
+        const dyT = ty - koi.y;
+        const distT = Math.hypot(dxT, dyT);
 
-        koi.angle += diff * 0.032;
+        // Only turn toward target when far enough away — prevents spinning in place under cursor/finger
+        if (distT > 95) {
+          const desiredAng = Math.atan2(dyT, dxT);
+          let diff = desiredAng - koi.angle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          koi.angle += Math.max(-0.06, Math.min(0.06, diff * 0.035));
+        }
+
         koi.speed += (desiredSpeed - koi.speed) * 0.05;
 
         koi.x += Math.cos(koi.angle) * koi.speed;
