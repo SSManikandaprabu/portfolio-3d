@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PROFILE } from "../../data/profile";
+import { JellyfishSmokeCanvas } from "./JellyfishSmokeCanvas";
 
 export function AboutSection({
   reducedMotion,
@@ -19,9 +20,13 @@ export function AboutSection({
     <section
       id="about"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
+      className="relative overflow-hidden border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <JellyfishSmokeCanvas
+        reducedMotion={reducedMotion}
+        sectionRef={sectionRef}
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <span className="font-mono text-[11px] tracking-[0.28em] text-[#C6A46A]">
