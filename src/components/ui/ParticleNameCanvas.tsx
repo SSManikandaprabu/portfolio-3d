@@ -43,7 +43,7 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     if (!container) return;
 
     const isMobile = window.innerWidth < 768;
-    const targetCount = isMobile ? 9000 : 28000;
+    const targetCount = isMobile ? 7500 : 18000;
 
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
@@ -217,8 +217,13 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     const radius = isMobile ? 1.35 : 1.55;
     const radiusSq = radius * radius;
     let rafId = 0;
+    let inView = true;
 
     const animate = () => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
       rafId = window.requestAnimationFrame(animate);
       const px = pointer.x;
       const py = pointer.y;
@@ -280,9 +285,19 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && !rafId) {
+          rafId = window.requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(container);
 
     return () => {
+      io.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("touchmove", onTouchMove);

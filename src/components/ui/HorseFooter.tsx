@@ -101,7 +101,12 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
     wrap.addEventListener("click", onClick);
 
     let rafId = 0;
+    let inView = false;
     const tick = () => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
       const s = stateRef.current;
       const now = performance.now();
       const isBoost = now < s.boostUntil;
@@ -148,9 +153,19 @@ export function HorseFooter({ reducedMotion }: { reducedMotion: boolean }) {
 
       rafId = window.requestAnimationFrame(tick);
     };
-    rafId = window.requestAnimationFrame(tick);
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(wrap);
 
     return () => {
+      io.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       wrap.removeEventListener("pointermove", onPointerMove);

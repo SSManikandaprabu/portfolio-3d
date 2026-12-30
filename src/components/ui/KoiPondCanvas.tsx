@@ -11,6 +11,7 @@ interface Ripple {
 interface SpriteKoi {
   imgSrc: string;
   img: HTMLImageElement;
+  shadow: HTMLCanvasElement | null;
   ready: boolean;
   x: number;
   y: number;
@@ -45,31 +46,32 @@ function drawUndulatingSprite(
   // Rotate +Math.PI/2 so heading angle=0 (right) points head right.
   const rot = koi.angle + Math.PI / 2;
 
-  // Soft underwater shadow pass
-  ctx.save();
-  ctx.translate(koi.x + 14, koi.y + 18);
-  ctx.rotate(rot);
-  ctx.globalAlpha = 0.28 * koi.opacity;
-  ctx.filter = "brightness(0) blur(3px)";
+  // Soft underwater shadow pass (pre-blurred offscreen once — zero per-frame ctx.filter!)
   const shSlice = ih / SLICES;
   const dhSlice = dh / SLICES;
-  for (let i = 0; i < SLICES; i++) {
-    const t = i / (SLICES - 1);
-    const amp = Math.pow(t, 1.85) * (10 + speedBoost * 4);
-    const sway = Math.sin(waveTime - t * 4.4) * amp;
-    ctx.drawImage(
-      koi.img,
-      0,
-      i * shSlice,
-      iw,
-      shSlice + 0.6,
-      -dw / 2 + sway,
-      -dh / 2 + i * dhSlice,
-      dw,
-      dhSlice + 0.8
-    );
+  if (koi.shadow) {
+    ctx.save();
+    ctx.translate(koi.x + 12, koi.y + 16);
+    ctx.rotate(rot);
+    ctx.globalAlpha = 0.24 * koi.opacity;
+    for (let i = 0; i < SLICES; i++) {
+      const t = i / (SLICES - 1);
+      const amp = Math.pow(t, 1.85) * (9 + speedBoost * 3.5);
+      const sway = Math.sin(waveTime - t * 4.4) * amp;
+      ctx.drawImage(
+        koi.shadow,
+        0,
+        i * shSlice,
+        iw,
+        shSlice + 0.6,
+        -dw / 2 + sway,
+        -dh / 2 + i * dhSlice,
+        dw,
+        dhSlice + 0.8
+      );
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   // Photorealistic koi body pass with smooth sinusoidal tail swim
   ctx.save();
@@ -142,6 +144,7 @@ export function KoiPondCanvas({
       const koi: SpriteKoi = {
         imgSrc,
         img,
+        shadow: null,
         ready: false,
         x,
         y,
@@ -156,6 +159,18 @@ export function KoiPondCanvas({
         freqOffset,
       };
       img.onload = () => {
+        // Pre-render dark silhouette shadow once offscreen
+        const off = document.createElement("canvas");
+        off.width = img.naturalWidth;
+        off.height = img.naturalHeight;
+        const octx = off.getContext("2d");
+        if (octx) {
+          octx.drawImage(img, 0, 0);
+          octx.globalCompositeOperation = "source-in";
+          octx.fillStyle = "#000000";
+          octx.fillRect(0, 0, off.width, off.height);
+          koi.shadow = off;
+        }
         koi.ready = true;
       };
       img.src = imgSrc;
@@ -204,7 +219,12 @@ export function KoiPondCanvas({
     section.addEventListener("click", onClick);
 
     let rafId = 0;
+    let inView = false;
     const tick = () => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
       rafId = window.requestAnimationFrame(tick);
       time += 0.016;
       const now = performance.now();
@@ -266,9 +286,19 @@ export function KoiPondCanvas({
       });
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(section);
 
     return () => {
+      io.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       section.removeEventListener("pointermove", onPointerMove);
