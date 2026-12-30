@@ -28,14 +28,32 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       });
     }
 
+    // Lock page scroll while the burning paper intro is active
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
     // Hard safety fallback so the overlay can never stay stuck
     const safety = window.setTimeout(() => {
       setFading(true);
       window.setTimeout(() => setVisible(false), 380);
     }, 8500);
 
-    return () => window.clearTimeout(safety);
+    return () => {
+      window.clearTimeout(safety);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
   }, [reducedMotion]);
+
+  // Also restore scroll immediately once dismissed/unmounted
+  useEffect(() => {
+    if (!visible) {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+  }, [visible]);
 
   if (!visible) return null;
 
