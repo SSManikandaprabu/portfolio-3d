@@ -203,29 +203,6 @@ export function FrontLoadHero({
       <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-end px-6 pb-[88px] text-center sm:pb-[98px]">
         <h1 className="sr-only">S S MANIKANDA PRABU</h1>
 
-        {/* Gradient-rimmed luxury role pill */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.34, ease: "easeOut" }}
-          className="inline-flex items-center gap-2.5 rounded-full p-[1px]"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(244,196,107,0.45), rgba(255,112,184,0.38), rgba(196,181,253,0.45))",
-          }}
-        >
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#100916]/90 px-4 py-1.5 backdrop-blur-md">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#F4C46B]"
-              style={{ boxShadow: "0 0 10px rgba(244, 196, 107, 0.9)" }}
-            />
-            <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#F4D292]/95 sm:text-[10px] sm:tracking-[0.26em]">
-              Software Developer · Full-Stack · 3D Web
-            </span>
-          </div>
-        </motion.div>
-
         {/* Refined editorial italic subtitle */}
         <motion.p
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
