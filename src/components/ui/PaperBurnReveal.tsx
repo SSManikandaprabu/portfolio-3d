@@ -200,13 +200,13 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         >
           {/* Silky web dragline seamlessly joining the thread between his feet */}
           <div
-            className="w-[2px] bg-gradient-to-b from-white/70 via-white/95 to-white shadow-[0_0_6px_rgba(63,54,43,0.22)]"
-            style={{ height: "clamp(64px, 14vh, 128px)" }}
+            className="w-[1.5px] bg-gradient-to-b from-white/70 via-white/95 to-white shadow-[0_0_5px_rgba(63,54,43,0.2)]"
+            style={{ height: "clamp(48px, 11vh, 96px)" }}
           />
           <img
             src="./sprites/spidey-hang.png"
             alt=""
-            className="-mt-[4px] w-[108px] select-none drop-shadow-[0_14px_24px_rgba(26,22,18,0.24)] sm:w-[138px] md:w-[162px]"
+            className="-mt-[3px] w-[64px] select-none drop-shadow-[0_10px_18px_rgba(26,22,18,0.22)] sm:w-[80px] md:w-[92px]"
           />
           <style>{`
             @keyframes spideyDropAndSway {
