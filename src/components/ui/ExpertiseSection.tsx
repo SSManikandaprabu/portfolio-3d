@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EXPERTISE_DOMAINS } from "../../data/profile";
+import { GoldLeavesCanvas } from "./GoldLeavesCanvas";
 
 export function ExpertiseSection({
   reducedMotion,
 }: {
   reducedMotion: boolean;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>(EXPERTISE_DOMAINS[0].id);
   const activeDomain =
     EXPERTISE_DOMAINS.find((d) => d.id === activeId) ?? EXPERTISE_DOMAINS[0];
@@ -14,9 +16,11 @@ export function ExpertiseSection({
   return (
     <section
       id="expertise"
-      className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <GoldLeavesCanvas reducedMotion={reducedMotion} sectionRef={sectionRef} />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <span className="font-mono text-[11px] tracking-[0.28em] text-[#C6A46A]">
