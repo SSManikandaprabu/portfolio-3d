@@ -184,24 +184,39 @@ export function FrontLoadHero({
         </motion.nav>
       </div>
 
-      {/* Moody twilight sunset car backdrop naturally matching gold -> rose -> lavender */}
+      {/* Premium cinematic twilight sunset car backdrop matching gold -> rose -> lavender */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
       >
-        <img
+        <motion.img
           src="./sunset-car-bg.jpg"
           alt=""
-          className="h-full w-full object-cover object-center opacity-[0.72]"
+          animate={reducedMotion ? undefined : { scale: [1.02, 1.07, 1.02] }}
+          transition={
+            reducedMotion
+              ? undefined
+              : { duration: 24, repeat: Infinity, ease: "easeInOut" }
+          }
+          className="h-full w-full object-cover object-[50%_58%] opacity-[0.58]"
           style={{
-            filter: "brightness(0.92) contrast(1.06) saturate(1.08)",
+            filter: "brightness(0.84) contrast(1.12) saturate(0.96)",
           }}
         />
+        {/* Soft editorial twilight scrim for crisp contrast on name & buttons */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(14,7,21,0.42) 0%, rgba(14,7,21,0.12) 42%, rgba(10,6,14,0.28) 76%, rgba(8,9,11,0.88) 100%)",
+              "linear-gradient(to bottom, rgba(14,7,21,0.52) 0%, rgba(14,7,21,0.16) 40%, rgba(10,6,14,0.44) 72%, rgba(8,9,11,0.92) 100%)",
+          }}
+        />
+        {/* Subtle radial focus cushion behind the subtitle & CTA row */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 46% 24% at 50% 78%, rgba(8,6,12,0.52) 0%, transparent 72%)",
           }}
         />
       </div>
