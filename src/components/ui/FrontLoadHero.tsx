@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../../data/profile";
 import { ParticleNameCanvas } from "./ParticleNameCanvas";
+import { HeroTopoContours } from "./HeroTopoContours";
 
 const footerLabel: CSSProperties = {
   fontSize: "10px",
@@ -183,6 +184,9 @@ export function FrontLoadHero({
           })}
         </motion.nav>
       </div>
+
+      {/* Morphing topographic elevation contours reacting subtly to cursor */}
+      <HeroTopoContours reducedMotion={reducedMotion} />
 
       {/* GPU Three.js particle text */}
       <ParticleNameCanvas reducedMotion={reducedMotion} />
