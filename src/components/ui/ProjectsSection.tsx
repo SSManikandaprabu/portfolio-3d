@@ -4,6 +4,7 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../../data/profile";
 import { ProjectVisual } from "./ProjectVisual";
 import { FlashlightOverlay } from "./FlashlightOverlay";
+import { F1TrackDivider } from "./F1TrackDivider";
 
 function FlagshipProjectCard({
   project,
@@ -27,9 +28,10 @@ function FlagshipProjectCard({
   return (
     <article
       ref={cardRef}
-      className="border-t border-white/10 py-20 sm:py-28"
+      className="pb-20 sm:pb-28"
     >
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <F1TrackDivider index={Number(project.index) || 0} reducedMotion={reducedMotion} />
+      <div className="mt-14 grid grid-cols-1 items-center gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-16">
         <motion.div
           style={reducedMotion ? undefined : { y: visualY }}
           className={`lg:col-span-7 ${reversed ? "lg:order-2" : "lg:order-1"}`}
