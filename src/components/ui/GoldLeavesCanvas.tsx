@@ -56,7 +56,7 @@ export function GoldLeavesCanvas({
     resize();
     window.addEventListener("resize", resize);
 
-    const count = window.innerWidth < 768 ? 6 : 11;
+    const count = window.innerWidth < 768 ? 3 : 5;
     const leaves: Leaf[] = Array.from({ length: count }, (_, i) => {
       const depth = 0.55 + Math.random() * 0.65;
       return {
@@ -64,7 +64,7 @@ export function GoldLeavesCanvas({
         y: (i / count) * height + Math.random() * 140,
         vx: (Math.random() - 0.5) * 0.35,
         vy: 0.42 + depth * 0.48,
-        size: 30 + depth * 34,
+        size: 26 + depth * 26,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.014,
         swayPhase: Math.random() * Math.PI * 2,
@@ -72,7 +72,7 @@ export function GoldLeavesCanvas({
         swayRate: 0.75 + Math.random() * 0.65,
         tiltPhase: Math.random() * Math.PI * 2,
         tiltRate: 1.0 + Math.random() * 0.9,
-        opacity: 0.32 + depth * 0.36,
+        opacity: 0.26 + depth * 0.28,
         depth,
       };
     });
