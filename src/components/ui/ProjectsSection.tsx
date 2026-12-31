@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../../data/profile";
 import { ProjectVisual } from "./ProjectVisual";
 import { FlashlightOverlay } from "./FlashlightOverlay";
-import { F1TrackDivider } from "./F1TrackDivider";
+import { F1RacingCanvas } from "./F1RacingCanvas";
 
 function FlagshipProjectCard({
   project,
@@ -28,10 +28,9 @@ function FlagshipProjectCard({
   return (
     <article
       ref={cardRef}
-      className="pb-20 sm:pb-28"
+      className="border-t border-white/10 py-20 sm:py-28"
     >
-      <F1TrackDivider index={Number(project.index) || 0} reducedMotion={reducedMotion} />
-      <div className="mt-14 grid grid-cols-1 items-center gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-16">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div
           style={reducedMotion ? undefined : { y: visualY }}
           className={`lg:col-span-7 ${reversed ? "lg:order-2" : "lg:order-1"}`}
@@ -152,8 +151,9 @@ export function ProjectsSection({
     <section
       id="work"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
+      className="relative overflow-hidden border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
+      <F1RacingCanvas reducedMotion={reducedMotion} sectionRef={sectionRef} />
       <FlashlightOverlay
         active={flashlight}
         onClose={() => setFlashlight(false)}
