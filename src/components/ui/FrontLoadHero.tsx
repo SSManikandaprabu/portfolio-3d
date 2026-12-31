@@ -184,7 +184,7 @@ export function FrontLoadHero({
         </motion.nav>
       </div>
 
-      {/* Soft, light Van Gogh Starry Night painted frame blended seamlessly into plum-obsidian */}
+      {/* Soft, dreamy full Starry Night background harmonized with plum & antique gold */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
@@ -192,10 +192,10 @@ export function FrontLoadHero({
         <img
           src="./starry-night-bg.jpg"
           alt=""
-          className="h-full w-full scale-[1.03] object-cover object-center opacity-[0.26]"
+          className="h-full w-full scale-[1.06] object-cover object-center opacity-[0.18]"
           style={{
             mixBlendMode: "screen",
-            filter: "saturate(0.88) brightness(0.95) contrast(1.04)",
+            filter: "saturate(0.72) sepia(0.18) brightness(0.88) contrast(1.06) blur(0.6px)",
           }}
         />
       </div>
