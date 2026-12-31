@@ -192,16 +192,16 @@ export function FrontLoadHero({
         <img
           src="./sunset-car-bg.jpg"
           alt=""
-          className="h-full w-full scale-[1.03] object-cover object-[50%_62%] opacity-[0.38]"
+          className="h-full w-full object-cover object-center opacity-[0.72]"
           style={{
-            filter: "brightness(0.86) contrast(1.08) saturate(1.04)",
+            filter: "brightness(0.92) contrast(1.06) saturate(1.08)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(14,7,21,0.58) 0%, rgba(14,7,21,0.28) 38%, rgba(10,6,14,0.48) 72%, rgba(8,9,11,0.92) 100%)",
+              "linear-gradient(to bottom, rgba(14,7,21,0.42) 0%, rgba(14,7,21,0.12) 42%, rgba(10,6,14,0.28) 76%, rgba(8,9,11,0.88) 100%)",
           }}
         />
       </div>
