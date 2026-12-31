@@ -11,9 +11,32 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const [markOpacity, setMarkOpacity] = useState(1);
   const videoRef = useRef<HTMLVideoElement>(null);
   const startedRef = useRef(false);
+  const frameReadyRef = useRef(false);
+
+  const removeStaticCover = () => {
+    const cover = document.getElementById("instant-paper-cover");
+    if (cover) cover.remove();
+  };
+
+  const markVideoFrameReady = () => {
+    if (frameReadyRef.current) return;
+    frameReadyRef.current = true;
+    setVideoReady(true);
+    removeStaticCover();
+  };
+
+  const finishReveal = () => {
+    removeStaticCover();
+    setMarkOpacity(0);
+    setFading(true);
+    window.setTimeout(() => setVisible(false), 260);
+  };
 
   useEffect(() => {
     if (reducedMotion || !visible || fading) {
+      if (reducedMotion || !visible) {
+        removeStaticCover();
+      }
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       return;
@@ -48,21 +71,41 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
     window.addEventListener("keydown", blockKeys, { passive: false });
 
     const video = videoRef.current;
+    let rvfcId: number | null = null;
     if (video && !startedRef.current) {
       startedRef.current = true;
       video.currentTime = 0;
       video.playbackRate = 2.0;
+
+      // Only reveal transparent video AFTER the browser has literally painted a decoded frame
+      const vWithRvfc = video as HTMLVideoElement & {
+        requestVideoFrameCallback?: (cb: () => void) => number;
+        cancelVideoFrameCallback?: (id: number) => void;
+      };
+      if (typeof vWithRvfc.requestVideoFrameCallback === "function") {
+        rvfcId = vWithRvfc.requestVideoFrameCallback(() => {
+          markVideoFrameReady();
+        });
+      }
+
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          setMarkOpacity(0);
-          setFading(true);
-          window.setTimeout(() => setVisible(false), 260);
+          finishReveal();
         });
       }
     }
 
     return () => {
+      if (
+        rvfcId !== null &&
+        video &&
+        typeof (video as HTMLVideoElement & { cancelVideoFrameCallback?: (id: number) => void })
+          .cancelVideoFrameCallback === "function"
+      ) {
+        (video as HTMLVideoElement & { cancelVideoFrameCallback: (id: number) => void })
+          .cancelVideoFrameCallback(rvfcId);
+      }
       window.removeEventListener("wheel", blockScroll);
       window.removeEventListener("touchmove", blockScroll);
       window.removeEventListener("keydown", blockKeys);
@@ -75,9 +118,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   useEffect(() => {
     if (reducedMotion || !visible || fading) return;
     const safety = window.setTimeout(() => {
-      setMarkOpacity(0);
-      setFading(true);
-      window.setTimeout(() => setVisible(false), 260);
+      finishReveal();
     }, videoReady ? 4400 : 8000);
     return () => window.clearTimeout(safety);
   }, [reducedMotion, visible, fading, videoReady]);
@@ -85,16 +126,28 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   if (!visible) return null;
 
   const dismiss = () => {
-    setMarkOpacity(0);
-    setFading(true);
-    window.setTimeout(() => setVisible(false), 260);
+    finishReveal();
+  };
+
+  const handleLoadedData = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    // Fallback for browsers without requestVideoFrameCallback
+    const hasRvfc = typeof (v as HTMLVideoElement & { requestVideoFrameCallback?: unknown })
+      .requestVideoFrameCallback === "function";
+    if (!hasRvfc && v.readyState >= 2) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => markVideoFrameReady());
+      });
+    }
   };
 
   const handleTimeUpdate = () => {
     const v = videoRef.current;
     if (!v) return;
-    if (!videoReady && v.currentTime > 0) {
-      setVideoReady(true);
+    // Ultimate safety fallback if neither rvfc nor loadeddata fired
+    if (!frameReadyRef.current && v.readyState >= 2 && v.currentTime >= 0.08) {
+      markVideoFrameReady();
     }
     if (v.currentTime >= 3.2) {
       setMarkOpacity(0);
@@ -110,7 +163,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
-      {/* Instant opaque cream-paper cover so the hero never flashes before the WebM buffers */}
+      {/* Instant opaque cream-paper cover kept until the first real video frame is painted */}
       {!videoReady && (
         <div className="pointer-events-none absolute inset-0 bg-[#E3DDD2]">
           <img
@@ -127,11 +180,11 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         muted
         playsInline
         preload="auto"
-        onPlaying={() => setVideoReady(true)}
+        onLoadedData={handleLoadedData}
         onTimeUpdate={handleTimeUpdate}
         onEnded={dismiss}
         onError={dismiss}
-        className={`relative h-full w-full object-cover transition-opacity duration-150 ${
+        className={`relative h-full w-full object-cover ${
           videoReady ? "opacity-100" : "opacity-0"
         }`}
       />
