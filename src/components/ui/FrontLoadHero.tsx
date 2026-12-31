@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../../data/profile";
 import { ParticleNameCanvas } from "./ParticleNameCanvas";
+import { HeroTopoContours } from "./HeroTopoContours";
 
 const footerLabel: CSSProperties = {
   fontSize: "10px",
@@ -184,21 +185,8 @@ export function FrontLoadHero({
         </motion.nav>
       </div>
 
-      {/* Soft, dreamy full Starry Night background harmonized with plum & antique gold */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
-      >
-        <img
-          src="./starry-night-bg.jpg"
-          alt=""
-          className="h-full w-full scale-[1.06] object-cover object-center opacity-[0.18]"
-          style={{
-            mixBlendMode: "screen",
-            filter: "saturate(0.72) sepia(0.18) brightness(0.88) contrast(1.06) blur(0.6px)",
-          }}
-        />
-      </div>
+      {/* Whisper-subtle morphing topographic contour lines */}
+      <HeroTopoContours reducedMotion={reducedMotion} />
 
       {/* GPU Three.js particle text */}
       <ParticleNameCanvas reducedMotion={reducedMotion} />
