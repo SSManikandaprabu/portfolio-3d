@@ -42,6 +42,24 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./favicon.svg" />
     <link rel="preload" as="image" href="./burning-paper-poster.jpg" />
+    <link rel="preload" as="video" href="./burning-paper-reveal.webm" type="video/webm" />
+    <style>
+      #instant-paper-cover {
+        position: fixed;
+        inset: 0;
+        z-index: 119;
+        background: #E3DDD2 url('./burning-paper-poster.jpg') center / cover no-repeat;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 18vh;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #instant-paper-cover { display: none !important; }
+      }
+    </style>
     <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -164,13 +182,14 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-bL658N92.js"></script>
+    <script type="module" crossorigin src="./assets/index-VLslRtTN.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/motion-XjVcfd0j.js">
     <link rel="modulepreload" crossorigin href="./assets/r3f-DBT1moDa.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CEWhf5jY.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-yWbNT3I1.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-E9rTrAbt.css">
   </head>
   <body class="bg-[#08090B] text-[#F3F0E9] antialiased selection:bg-[#C6A46A]/30 selection:text-[#F3F0E9]">
+    <div id="instant-paper-cover" aria-hidden="true"></div>
     <div id="root">
       <noscript>
         <main style="max-width:760px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#F3F0E9;">
