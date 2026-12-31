@@ -189,24 +189,24 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         }`}
       />
 
-      {/* Hanging Spider-Man on a crisp silky thread on the upper-left cream paper */}
+      {/* Hanging photorealistic Spider-Man on a crisp silky thread on the upper-left cream paper */}
       {markOpacity > 0.01 && (
         <div
-          className="pointer-events-none fixed left-[6%] top-0 flex origin-top flex-col items-center transition-opacity duration-200 sm:left-[14%] md:left-[20%]"
+          className="pointer-events-none fixed left-[4%] top-0 flex origin-top flex-col items-center transition-opacity duration-200 sm:left-[11%] md:left-[17%]"
           style={{
             opacity: markOpacity,
             animation: "spideyDropAndSway 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards",
           }}
         >
-          {/* Silky web dragline from top viewport edge */}
+          {/* Silky web dragline seamlessly joining the thread between his feet */}
           <div
-            className="w-[1.5px] bg-gradient-to-b from-[#3F362B]/45 via-[#3F362B]/65 to-[#3F362B]/80"
-            style={{ height: "clamp(72px, 16vh, 140px)" }}
+            className="w-[2px] bg-gradient-to-b from-white/70 via-white/95 to-white shadow-[0_0_6px_rgba(63,54,43,0.22)]"
+            style={{ height: "clamp(64px, 14vh, 128px)" }}
           />
           <img
             src="./sprites/spidey-hang.png"
             alt=""
-            className="-mt-[6px] w-[82px] select-none drop-shadow-[0_10px_18px_rgba(26,22,18,0.22)] sm:w-[104px] md:w-[116px]"
+            className="-mt-[4px] w-[108px] select-none drop-shadow-[0_14px_24px_rgba(26,22,18,0.24)] sm:w-[138px] md:w-[162px]"
           />
           <style>{`
             @keyframes spideyDropAndSway {
