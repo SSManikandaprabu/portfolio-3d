@@ -189,47 +189,6 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         }`}
       />
 
-      {/* Hanging photorealistic Spider-Man on a crisp silky thread on the upper-left cream paper */}
-      {markOpacity > 0.01 && (
-        <div
-          className="pointer-events-none fixed left-[4%] top-0 flex origin-top flex-col items-center transition-opacity duration-200 sm:left-[11%] md:left-[17%]"
-          style={{
-            opacity: markOpacity,
-            animation: "spideyDropAndSway 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards",
-          }}
-        >
-          {/* Silky web dragline seamlessly joining the thread between his feet */}
-          <div
-            className="w-[1.5px] bg-gradient-to-b from-white/70 via-white/95 to-white shadow-[0_0_5px_rgba(63,54,43,0.2)]"
-            style={{ height: "clamp(48px, 11vh, 96px)" }}
-          />
-          <img
-            src="./sprites/spidey-hang.png"
-            alt=""
-            className="-mt-[3px] w-[64px] select-none drop-shadow-[0_10px_18px_rgba(26,22,18,0.22)] sm:w-[80px] md:w-[92px]"
-          />
-          <style>{`
-            @keyframes spideyDropAndSway {
-              0% {
-                transform: translateY(-110%) rotate(-5deg);
-              }
-              24% {
-                transform: translateY(0%) rotate(4deg);
-              }
-              52% {
-                transform: translateY(0%) rotate(-3deg);
-              }
-              78% {
-                transform: translateY(0%) rotate(1.8deg);
-              }
-              100% {
-                transform: translateY(0%) rotate(-0.8deg);
-              }
-            }
-          `}</style>
-        </div>
-      )}
-
       {/* Minimal antique-gold editorial stamp placed on the upper paper (never overlaps particle hero) */}
       {markOpacity > 0.01 && (
         <div
