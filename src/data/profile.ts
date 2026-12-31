@@ -298,40 +298,44 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
 export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
   {
     id: "frontend",
-    label: "Frontend",
+    label: "Frontend & Real-Time",
     index: "01",
     statement:
-      "Component architectures, strict type safety, editorial typography, and responsive precision across every viewport.",
+      "Component architectures, strict type safety, client-side runtimes, and real-time collaborative precision across every viewport.",
     technologies: [
-      { name: "React", role: "Interactive UI architecture & concurrent rendering" },
-      { name: "JavaScript", role: "ES6+ runtime, Web Workers & browser APIs" },
-      { name: "TypeScript", role: "End-to-end type safety & domain modeling" },
-      { name: "HTML", role: "Semantic markup & WCAG accessibility foundations" },
-      { name: "CSS", role: "Architectural layouts, Tailwind & fluid motion" },
+      { name: "React & Next.js", role: "Interactive UI architecture & SSR/concurrent rendering" },
+      { name: "TypeScript & JS", role: "End-to-end type safety, ES6+ & browser APIs" },
+      { name: "Tailwind CSS", role: "Architectural layouts, editorial typography & fluid motion" },
+      { name: "Socket.io", role: "Real-time bidirectional chat & live queue sync" },
+      { name: "WebAssembly & Workers", role: "Off-main-thread rendering & client-side PDF suites" },
     ],
   },
   {
     id: "backend",
-    label: "Backend",
+    label: "Backend & Databases",
     index: "02",
     statement:
-      "Resilient server runtimes, clean API contracts, real-time event streams, and pragmatic data persistence.",
+      "Enterprise backend services, clean API contracts, real-time event streams, and relational/NoSQL persistence.",
     technologies: [
-      { name: "Node.js", role: "High-concurrency event-driven services" },
-      { name: "Express", role: "Modular middleware, auth & service routing" },
-      { name: "REST APIs", role: "Predictable resource design & validation" },
+      { name: "Spring Boot & JDBC", role: "Enterprise Java backend services & RESTful APIs" },
+      { name: "Node.js & Express", role: "High-concurrency event-driven services & auth" },
+      { name: "PostgreSQL & MySQL", role: "Relational schema design, indexing & transactions" },
+      { name: "MongoDB & SQLite", role: "Document storage, WAL mode & edge-cached queries" },
+      { name: "Prisma & REST APIs", role: "Strongly-typed ORM modeling & API contracts" },
     ],
   },
   {
     id: "programming",
-    label: "Programming",
+    label: "Languages",
     index: "03",
     statement:
-      "Core computer science fundamentals in object-oriented design, algorithmic problem solving, and relational data.",
+      "Core computer science fundamentals across object-oriented systems, algorithmic problem solving, and smart contracts.",
     technologies: [
-      { name: "Java", role: "Object-oriented systems & backend engineering" },
-      { name: "Python", role: "ML pipelines, Flask services & automation" },
-      { name: "SQL", role: "Relational schema design, indexing & queries" },
+      { name: "Java", role: "Core Java, OOP, JDBC & Spring Boot systems" },
+      { name: "Python", role: "ML pipelines, Flask services & data analysis" },
+      { name: "SQL", role: "Relational modeling, indexing & query optimization" },
+      { name: "C / C++", role: "DSA, operating systems & low-level fundamentals" },
+      { name: "Solidity", role: "Polygon smart contracts & Merkle credentialing" },
     ],
   },
   {
@@ -343,19 +347,21 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     technologies: [
       { name: "Three.js", role: "WebGL scenes, shaders & custom lighting rigs" },
       { name: "React Three Fiber", role: "Declarative 3D canvas & physics scenes" },
-      { name: "GSAP", role: "Timeline choreography & scroll-linked motion" },
+      { name: "GSAP & Framer Motion", role: "Timeline choreography & scroll-linked motion" },
     ],
   },
   {
     id: "ai",
-    label: "AI",
+    label: "AI / ML & Tools",
     index: "05",
     statement:
-      "Turning machine learning models and data pipelines into practical, human-centered web products.",
+      "Turning machine learning models, cloud tooling, and data pipelines into practical, deployed web products.",
     technologies: [
-      { name: "Machine Learning", role: "Transfer learning, evaluation & classification" },
-      { name: "AI integrations", role: "Streaming inference & full-stack orchestration" },
-      { name: "Data Visualization", role: "Clear spatial & analytical telemetry" },
+      { name: "TensorFlow / Keras", role: "Transfer learning, MobileNetV2 & computer vision" },
+      { name: "Scikit-learn", role: "Model evaluation, metrics & classification pipelines" },
+      { name: "Pandas & NumPy", role: "Data preprocessing, analysis & feature engineering" },
+      { name: "Git, Vercel & Render", role: "CI/CD deployment, edge CDN & cloud hosting" },
+      { name: "AWS (Dev Assoc. prep)", role: "IAM, serverless architecture & cloud patterns" },
     ],
   },
 ];
@@ -363,13 +369,13 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
     id: "infotact",
-    period: "Nov 2026 – Feb 2027",
+    period: "Nov 2026",
     kind: "Experience",
     title: "Java Development Intern (Associate L1)",
     organization: "Infotact Solutions",
     location: "Remote",
     summary:
-      "Incoming Associate L1 intern focused on Java backend engineering and production software workflows.",
+      "Developing enterprise backend services and RESTful APIs using Core Java, OOP, JDBC, and Spring Boot; implementing MySQL/PostgreSQL persistence layers while participating in debugging, code reviews, and industry SDLC practices.",
   },
   {
     id: "teal",
