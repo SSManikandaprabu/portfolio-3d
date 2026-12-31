@@ -7,8 +7,10 @@ interface PaperBurnRevealProps {
 export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const [visible, setVisible] = useState(!reducedMotion);
   const [fading, setFading] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [markOpacity, setMarkOpacity] = useState(1);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     if (reducedMotion || !visible || fading) {
@@ -20,7 +22,7 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
     // Snap immediately to top so the burn always reveals the particle hero
     window.scrollTo({ top: 0, behavior: "auto" });
 
-    // Lock scroll cleanly while the lightweight (0.51MB, ~4s) burn runs
+    // Lock scroll cleanly while the burn runs
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
@@ -46,25 +48,21 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
     window.addEventListener("keydown", blockKeys, { passive: false });
 
     const video = videoRef.current;
-    if (video) {
+    if (video && !startedRef.current) {
+      startedRef.current = true;
       video.currentTime = 0;
       video.playbackRate = 2.0;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          setVisible(false);
+          setMarkOpacity(0);
+          setFading(true);
+          window.setTimeout(() => setVisible(false), 260);
         });
       }
     }
 
-    // Guaranteed unlock safety timer
-    const safety = window.setTimeout(() => {
-      setFading(true);
-      window.setTimeout(() => setVisible(false), 260);
-    }, 4400);
-
     return () => {
-      window.clearTimeout(safety);
       window.removeEventListener("wheel", blockScroll);
       window.removeEventListener("touchmove", blockScroll);
       window.removeEventListener("keydown", blockKeys);
@@ -72,6 +70,17 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
       document.body.style.overflow = "";
     };
   }, [reducedMotion, visible, fading]);
+
+  // Safety fallback: fade out cleanly if the video stalls or takes too long
+  useEffect(() => {
+    if (reducedMotion || !visible || fading) return;
+    const safety = window.setTimeout(() => {
+      setMarkOpacity(0);
+      setFading(true);
+      window.setTimeout(() => setVisible(false), 260);
+    }, videoReady ? 4400 : 8000);
+    return () => window.clearTimeout(safety);
+  }, [reducedMotion, visible, fading, videoReady]);
 
   if (!visible) return null;
 
@@ -84,6 +93,9 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
   const handleTimeUpdate = () => {
     const v = videoRef.current;
     if (!v) return;
+    if (!videoReady && v.currentTime > 0) {
+      setVideoReady(true);
+    }
     if (v.currentTime >= 3.2) {
       setMarkOpacity(0);
     } else if (v.currentTime >= 1.8) {
@@ -98,16 +110,30 @@ export function PaperBurnReveal({ reducedMotion }: PaperBurnRevealProps) {
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
+      {/* Instant opaque cream-paper cover so the hero never flashes before the WebM buffers */}
+      {!videoReady && (
+        <div className="pointer-events-none absolute inset-0 bg-[#E3DDD2]">
+          <img
+            src="./burning-paper-poster.jpg"
+            alt=""
+            className="h-full w-full object-cover"
+          />
+        </div>
+      )}
+
       <video
         ref={videoRef}
         src="./burning-paper-reveal.webm"
         muted
         playsInline
         preload="auto"
+        onPlaying={() => setVideoReady(true)}
         onTimeUpdate={handleTimeUpdate}
         onEnded={dismiss}
-        onError={() => setVisible(false)}
-        className="h-full w-full object-cover"
+        onError={dismiss}
+        className={`relative h-full w-full object-cover transition-opacity duration-150 ${
+          videoReady ? "opacity-100" : "opacity-0"
+        }`}
       />
 
       {/* Minimal antique-gold editorial stamp placed on the upper paper (never overlaps particle hero) */}
