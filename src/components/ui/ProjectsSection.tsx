@@ -4,7 +4,6 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../../data/profile";
 import { ProjectVisual } from "./ProjectVisual";
 import { FlashlightOverlay } from "./FlashlightOverlay";
-import { GoldLeavesCanvas } from "./GoldLeavesCanvas";
 
 function FlagshipProjectCard({
   project,
@@ -153,10 +152,6 @@ export function ProjectsSection({
       ref={sectionRef}
       className="relative border-t border-white/10 bg-[#08090B] py-32 sm:py-40"
     >
-      <GoldLeavesCanvas
-        reducedMotion={reducedMotion}
-        sectionRef={sectionRef}
-      />
       <FlashlightOverlay
         active={flashlight}
         onClose={() => setFlashlight(false)}
