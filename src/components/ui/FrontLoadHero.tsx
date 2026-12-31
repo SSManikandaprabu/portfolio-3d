@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../../data/profile";
 import { ParticleNameCanvas } from "./ParticleNameCanvas";
-import { HeroTopoContours } from "./HeroTopoContours";
 
 const footerLabel: CSSProperties = {
   fontSize: "10px",
@@ -185,8 +184,27 @@ export function FrontLoadHero({
         </motion.nav>
       </div>
 
-      {/* Whisper-subtle morphing topographic contour lines */}
-      <HeroTopoContours reducedMotion={reducedMotion} />
+      {/* Moody twilight sunset car backdrop naturally matching gold -> rose -> lavender */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+      >
+        <img
+          src="./sunset-car-bg.jpg"
+          alt=""
+          className="h-full w-full scale-[1.03] object-cover object-[50%_62%] opacity-[0.38]"
+          style={{
+            filter: "brightness(0.86) contrast(1.08) saturate(1.04)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(14,7,21,0.58) 0%, rgba(14,7,21,0.28) 38%, rgba(10,6,14,0.48) 72%, rgba(8,9,11,0.92) 100%)",
+          }}
+        />
+      </div>
 
       {/* GPU Three.js particle text */}
       <ParticleNameCanvas reducedMotion={reducedMotion} />
