@@ -121,13 +121,14 @@ export function ParticleNameCanvas({ reducedMotion }: ParticleNameCanvasProps) {
     const vFovRad = (camera.fov * Math.PI) / 180;
     const visibleH = 2 * Math.tan(vFovRad / 2) * camera.position.z;
     const visibleW = visibleH * camera.aspect;
-    const worldW = isMobile ? visibleW * 0.90 : Math.min(15.2, visibleW * 0.78);
+    const worldW = isMobile ? visibleW * 0.90 : Math.min(14.8, visibleW * 0.76);
     const worldH = worldW * (ch / cw);
+    const yOffset = isMobile ? 1.25 : Math.min(1.55, visibleH * 0.16);
 
     for (let i = 0; i < count; i++) {
       const p = rawPts[i];
       const hx = (p.x / cw - 0.5) * worldW + (Math.random() - 0.5) * 0.025;
-      const hy = -(p.y / ch - 0.5) * worldH + 1.15 + (Math.random() - 0.5) * 0.025;
+      const hy = -(p.y / ch - 0.5) * worldH + yOffset + (Math.random() - 0.5) * 0.025;
       const hz = (Math.random() - 0.5) * 0.25;
 
       home[i * 3] = hx;
